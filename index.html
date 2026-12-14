@@ -240,6 +240,12 @@ function writing(){const W=EX.sections.writing;app.innerHTML=`<h2>Writing</h2><p
  const b=$('#next');b.onclick=()=>{const short=W.filter(w=>w.min&&words(S.writing[w.id])<w.min).length;if(short&&!b.dataset.w){b.dataset.w=1;b.textContent='A task is below the word count — continue anyway';return}save();stopTimer();sectionEnd()}}
 
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+// Convert a recording to 16 kHz mono WAV so the AI examiner can listen to it
+async function toWav(blob){const AC=window.AudioContext||window.webkitAudioContext;const ac=new AC();let dec;try{dec=await ac.decodeAudioData(await blob.arrayBuffer())}finally{ac.close&&ac.close()}
+ const rate=16000,len=Math.max(1,Math.ceil(dec.duration*rate)),off=new OfflineAudioContext(1,len,rate),src=off.createBufferSource();src.buffer=dec;src.connect(off.destination);src.start();
+ const d=(await off.startRendering()).getChannelData(0),buf=new ArrayBuffer(44+d.length*2),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);
+ for(let i=0;i<d.length;i++){const x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7FFF,true)}return new Blob([buf],{type:'audio/wav'})}
 function speaking(){const Q=EX.sections.speaking;app.innerHTML=`<h2>Speaking</h2><p>Each question has preparation time, then recording starts automatically. You have <b>one attempt</b> for each question.</p><p class="ar">لكل سؤال وقت للتحضير ثم يبدأ التسجيل تلقائياً. لديك محاولة واحدة لكل سؤال.</p>
  ${Q.map((q,k)=>`<div class="clip"><h3>${rich(q.title)}</h3><p>${rich(q.prompt)}</p><p class="meta">Preparation ${q.prep||0}s · Answer up to ${q.time}s</p><div class="row" id="ctl_${k}">${S.speaking[q.id]?'<span style="color:var(--ok)">✓ Recorded</span>':`<button class="red" data-s="${k}">Start question ${k+1}</button>`}</div></div>`).join('')}
  <div class="panel row sp"><span class="meta">Answer all questions to finish.</span><button class="red" id="next" ${Q.every(q=>S.speaking[q.id])?'':'disabled'}>Finish the exam</button></div>`;
@@ -251,7 +257,7 @@ function runSpeak(q,k,st,done){const box=document.getElementById('ctl_'+k);let t
  box.innerHTML=`<div><div class="meta">Prepare your answer</div><div class="big" id="cd">${t}</div></div><button class="ghost" id="skip">Start speaking now</button>`;
  let pi;const startRec=()=>{clearInterval(pi);const r=new MediaRecorder(st),ch=[];let tr='',interim='',recog=null,live=true;const t0=Date.now();r.ondataavailable=e=>ch.push(e.data);
   if(SR){try{recog=new SR();recog.lang='en-US';recog.continuous=true;recog.interimResults=true;recog.onresult=e=>{interim='';for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)tr+=e.results[i][0].transcript+' ';else interim+=e.results[i][0].transcript}};recog.onend=()=>{if(live)try{recog.start()}catch(_){}};recog.start()}catch(_){recog=null}}
-  r.onstop=async()=>{live=false;try{recog&&recog.stop()}catch(_){}const blob=new Blob(ch,{type:r.mimeType});await idb.set(S.attemptId+':'+q.id,blob);
+  r.onstop=async()=>{live=false;try{recog&&recog.stop()}catch(_){}box.innerHTML='<span class="meta">Saving…</span>';let blob=new Blob(ch,{type:r.mimeType});try{blob=await toWav(blob)}catch(_){}await idb.set(S.attemptId+':'+q.id,blob);
    S.speaking[q.id]={mime:r.mimeType,seconds:Math.round((Date.now()-t0)/1000),transcript:(tr+interim).trim()};save();done()};
   r.start();let left=q.time;box.innerHTML=`<div><div class="meta"><span class="rec"></span> Recording — speak now</div><div class="big" id="cd">${left}</div></div><button class="ghost" id="stop" disabled>I have finished</button>`;
   const ri=setInterval(()=>{left--;const cd=document.getElementById('cd');if(cd)cd.textContent=left;if(q.time-left>=Math.min(20,q.time/2)){const s=document.getElementById('stop');if(s)s.disabled=false}if(left<=0){clearInterval(ri);r.stop()}},1000);

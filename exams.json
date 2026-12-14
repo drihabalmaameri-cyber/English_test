@@ -1,0 +1,2421 @@
+[
+ {
+  "id": "placement",
+  "title": "English placement test",
+  "titleAr": "اختبار تحديد المستوى",
+  "kind": "placement",
+  "level": "A1–C1",
+  "scale": "cefr",
+  "passMark": null,
+  "showResult": false,
+  "description": "Places the student on the CEFR scale (A1–C1) in all four skills.",
+  "timing": {
+   "mode": "section",
+   "total": 100,
+   "sections": {
+    "reading": 30,
+    "listening": 20,
+    "writing": 40,
+    "speaking": 0
+   }
+  },
+  "security": {
+   "fullscreen": true,
+   "maxViolations": 3,
+   "blockCopy": true,
+   "requireSEB": false,
+   "sebUA": ""
+  },
+  "sections": {
+   "reading": [
+    {
+     "id": "rp1",
+     "title": "Text 1 · Library notice",
+     "text": [
+      "<b>Central Library — Opening Hours During the Exam Period</b>",
+      "From 1 to 20 June, the Central Library will open from 8:00 a.m. to 10:00 p.m., Sunday to Thursday. On Fridays it will open from 2:00 p.m. to 8:00 p.m. The library will be closed on Saturdays.",
+      "Graduate students can book a private study room for up to three hours a day. Bookings must be made online at least one day in advance. Students who do not arrive within 15 minutes of their booking time will lose the room.",
+      "Food is not allowed in the reading halls, but students may bring water in a closed bottle. Laptops can be borrowed from the front desk with a valid student card."
+     ],
+     "qs": [
+      {
+       "id": "r1",
+       "t": "A2",
+       "q": "On Fridays, the library opens at…",
+       "o": [
+        "8:00 a.m.",
+        "2:00 p.m.",
+        "8:00 p.m.",
+        "10:00 p.m."
+       ],
+       "a": 1
+      },
+      {
+       "id": "r2",
+       "t": "A2",
+       "q": "On which day is the library closed?",
+       "o": [
+        "Sunday",
+        "Thursday",
+        "Friday",
+        "Saturday"
+       ],
+       "a": 3
+      },
+      {
+       "id": "r3",
+       "t": "B1",
+       "q": "How long can a graduate student use a private study room each day?",
+       "o": [
+        "Up to three hours",
+        "Fifteen minutes",
+        "From 8 a.m. to 10 p.m.",
+        "A whole day"
+       ],
+       "a": 0
+      },
+      {
+       "id": "r4",
+       "t": "B1",
+       "q": "A student arrives 20 minutes after the start of their booking. What happens?",
+       "o": [
+        "They can still use the room for three hours",
+        "They must pay a fine",
+        "They lose the room",
+        "They must show their student card"
+       ],
+       "a": 2
+      },
+      {
+       "id": "r5",
+       "t": "B1",
+       "q": "Which of these may students take into the reading halls?",
+       "o": [
+        "A sandwich",
+        "Water in a closed bottle",
+        "A hot coffee",
+        "Nothing at all"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "id": "rp2",
+     "title": "Text 2 · Sleep and learning",
+     "text": [
+      "For many years, students have believed that staying up late to study is the best way to prepare for an exam. However, a growing body of research suggests that this strategy may actually reduce performance. During sleep, particularly in the deep stages that occur early in the night, the brain appears to replay and strengthen information learned during the day. This process, known as <i>memory consolidation</i>, helps move new knowledge from short-term storage into more stable long-term memory.",
+      "In several laboratory studies, participants who slept after learning a list of words remembered significantly more of them the next day than participants who stayed awake for the same period. Interestingly, the benefit was greatest for information that participants had been told they would be tested on, which suggests that the brain may give priority to material it considers important.",
+      "None of this means that sleep can replace study. Consolidation can only strengthen what has already been learned; it cannot create knowledge from nothing. The practical lesson, researchers argue, is that effective preparation combines regular study sessions spread over several days with sufficient sleep, rather than a single exhausting night before the exam."
+     ],
+     "qs": [
+      {
+       "id": "r6",
+       "t": "B2",
+       "q": "What is the main purpose of the text?",
+       "o": [
+        "To argue that students should study less",
+        "To describe the stages of sleep in detail",
+        "To explain how sleep helps us remember what we study",
+        "To compare different exam systems"
+       ],
+       "a": 2
+      },
+      {
+       "id": "r7",
+       "t": "B2",
+       "q": "“Memory consolidation” refers to…",
+       "o": [
+        "strengthening new information so it lasts longer",
+        "forgetting unimportant details during the night",
+        "learning new things while asleep without studying",
+        "keeping information in short-term memory"
+       ],
+       "a": 0
+      },
+      {
+       "id": "r8",
+       "t": "B2",
+       "q": "In the laboratory studies, participants who slept after learning…",
+       "o": [
+        "learned the words more quickly",
+        "remembered more of the words the next day",
+        "forgot the words they were tested on",
+        "performed the same as those who stayed awake"
+       ],
+       "a": 1
+      },
+      {
+       "id": "r9",
+       "t": "B2",
+       "q": "When was the benefit of sleep greatest?",
+       "o": [
+        "When the words were very short",
+        "When participants slept late in the night",
+        "When participants expected to be tested on the information",
+        "When participants studied for a long time"
+       ],
+       "a": 2
+      },
+      {
+       "id": "r10",
+       "t": "B2",
+       "q": "Which statement best reflects the writer’s view?",
+       "o": [
+        "Sleep is more important than study",
+        "Sleep supports study but cannot replace it",
+        "Studying all night is the best preparation",
+        "Sleep creates new knowledge"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "id": "rp3",
+     "title": "Text 3 · The replication problem",
+     "text": [
+      "In recent decades, a number of scientific fields have confronted what is often called the “replication crisis”: the discovery that many published findings cannot be reproduced when other researchers repeat the original experiments. While outright fraud accounts for only a small fraction of these failures, a far more pervasive problem lies in the incentives that shape everyday research practice. Journals have traditionally favoured novel, statistically significant results, and researchers whose careers depend on publication have every reason to present their data in the most favourable light. Practices such as testing many variables but reporting only those that “work”, or deciding when to stop collecting data after inspecting the results, can inflate the apparent strength of an effect without any deliberate intention to deceive.",
+      "Several reforms have been proposed in response. Pre-registration requires researchers to publicly specify their hypotheses and analysis plans before collecting data, thereby limiting the scope for adjustments after the fact. Some journals now accept “registered reports”, committing to publish a study on the basis of its design rather than its outcome. Critics caution, however, that such measures may discourage exploratory research, which has historically been the source of many unexpected discoveries. The challenge, then, is not to eliminate flexibility altogether but to ensure that confirmatory and exploratory work are clearly distinguished."
+     ],
+     "qs": [
+      {
+       "id": "r11",
+       "t": "C1",
+       "q": "According to the text, most replication failures are mainly caused by…",
+       "o": [
+        "deliberate fraud by researchers",
+        "the incentives that shape everyday research",
+        "outdated laboratory equipment",
+        "a lack of research funding"
+       ],
+       "a": 1
+      },
+      {
+       "id": "r12",
+       "t": "C1",
+       "q": "How does the writer present practices such as reporting only the variables that “work”?",
+       "o": [
+        "As forms of deliberate fraud",
+        "As acceptable in exploratory research",
+        "As able to distort results even without an intention to deceive",
+        "As rare and of little importance"
+       ],
+       "a": 2
+      },
+      {
+       "id": "r13",
+       "t": "C1",
+       "q": "What is distinctive about “registered reports”?",
+       "o": [
+        "They are published only if the results are significant",
+        "The decision to publish depends on the study design, not its results",
+        "They are reviewed after the data are collected",
+        "They replace pre-registration"
+       ],
+       "a": 1
+      },
+      {
+       "id": "r14",
+       "t": "C1",
+       "q": "What concern do critics raise about these reforms?",
+       "o": [
+        "They may discourage exploratory research",
+        "They are too expensive for journals",
+        "They make fraud easier",
+        "They slow down peer review"
+       ],
+       "a": 0
+      },
+      {
+       "id": "r15",
+       "t": "C1",
+       "q": "In the text, the word “pervasive” is closest in meaning to…",
+       "o": [
+        "harmful",
+        "hidden",
+        "widespread",
+        "recent"
+       ],
+       "a": 2
+      },
+      {
+       "id": "r16",
+       "t": "C1",
+       "q": "What does the writer conclude?",
+       "o": [
+        "Research flexibility should be eliminated",
+        "Exploratory research is no longer useful",
+        "Confirmatory and exploratory work should be clearly distinguished",
+        "Journals should stop publishing novel results"
+       ],
+       "a": 2
+      }
+     ]
+    }
+   ],
+   "listening": [
+    {
+     "id": "lp1",
+     "title": "Recording 1 · A phone message",
+     "plays": 2,
+     "lines": [
+      {
+       "v": 1,
+       "s": "Hello, this is Sara from the Graduate Studies office. I'm calling about your English course."
+      },
+      {
+       "v": 1,
+       "s": "Please note that next Tuesday's class has been moved from room twelve to room twenty, on the second floor."
+      },
+      {
+       "v": 1,
+       "s": "The class will start at ten thirty, instead of ten o'clock."
+      },
+      {
+       "v": 1,
+       "s": "Also, don't forget to bring your student card, because you will need it to collect your new textbook."
+      },
+      {
+       "v": 1,
+       "s": "If you have any questions, you can call the office on extension three, four, five. Thank you."
+      }
+     ],
+     "qs": [
+      {
+       "id": "l1",
+       "t": "A2",
+       "q": "Where is the caller from?",
+       "o": [
+        "The library",
+        "The Graduate Studies office",
+        "The English department",
+        "The bookshop"
+       ],
+       "a": 1
+      },
+      {
+       "id": "l2",
+       "t": "A2",
+       "q": "Which room will next Tuesday’s class be in?",
+       "o": [
+        "Room 12",
+        "Room 2",
+        "Room 20",
+        "Room 345"
+       ],
+       "a": 2
+      },
+      {
+       "id": "l3",
+       "t": "B1",
+       "q": "What time will the class start?",
+       "o": [
+        "10:00",
+        "10:30",
+        "12:00",
+        "2:00"
+       ],
+       "a": 1
+      },
+      {
+       "id": "l4",
+       "t": "B1",
+       "q": "Why do students need their student card?",
+       "o": [
+        "To enter the building",
+        "To pay for the course",
+        "To collect a new textbook",
+        "To book a room"
+       ],
+       "a": 2
+      }
+     ]
+    },
+    {
+     "id": "lp2",
+     "title": "Recording 2 · A meeting with a supervisor",
+     "plays": 2,
+     "lines": [
+      {
+       "v": 0,
+       "s": "So, how is the literature review coming along?"
+      },
+      {
+       "v": 1,
+       "s": "Honestly, slower than I expected. I've collected about forty papers, but I'm struggling to organise them."
+      },
+      {
+       "v": 0,
+       "s": "That's quite normal at this stage. Instead of summarising each paper separately, try grouping them by theme. What are the main approaches you've found?"
+      },
+      {
+       "v": 1,
+       "s": "Mainly two: studies that use surveys, and studies that use case studies."
+      },
+      {
+       "v": 0,
+       "s": "Good. Then build your chapter around that comparison, and point out what's missing in each approach. That gap is where your own research fits in."
+      },
+      {
+       "v": 1,
+       "s": "That makes sense. Could I send you a draft by the end of the month?"
+      },
+      {
+       "v": 0,
+       "s": "Let's say the twentieth, so that I have time to give you feedback before the committee meeting."
+      }
+     ],
+     "qs": [
+      {
+       "id": "l5",
+       "t": "B1",
+       "q": "What is the student’s main problem?",
+       "o": [
+        "Finding enough papers",
+        "Organising the papers",
+        "Understanding statistics",
+        "Meeting the supervisor"
+       ],
+       "a": 1
+      },
+      {
+       "id": "l6",
+       "t": "B1",
+       "q": "About how many papers has the student collected?",
+       "o": [
+        "Fourteen",
+        "Twenty",
+        "Forty",
+        "Fifty"
+       ],
+       "a": 2
+      },
+      {
+       "id": "l7",
+       "t": "B2",
+       "q": "What does the supervisor advise?",
+       "o": [
+        "Summarising each paper separately",
+        "Reading more survey studies",
+        "Grouping the papers by theme",
+        "Changing the research topic"
+       ],
+       "a": 2
+      },
+      {
+       "id": "l8",
+       "t": "B2",
+       "q": "Why should the student point out what is missing in each approach?",
+       "o": [
+        "To criticise other researchers",
+        "To show where the student’s own research fits",
+        "To make the chapter shorter",
+        "To satisfy the committee"
+       ],
+       "a": 1
+      },
+      {
+       "id": "l9",
+       "t": "B2",
+       "q": "Why does the supervisor choose the twentieth?",
+       "o": [
+        "It is the end of the month",
+        "The committee meets on that day",
+        "To have time to give feedback before the committee meeting",
+        "The student asked for more time"
+       ],
+       "a": 2
+      }
+     ]
+    },
+    {
+     "id": "lp3",
+     "title": "Recording 3 · A short lecture",
+     "plays": 2,
+     "lines": [
+      {
+       "v": 0,
+       "s": "Today I want to talk about a phenomenon that psychologists call the curse of knowledge. Put simply, once we understand something well, we find it remarkably difficult to imagine what it was like not to understand it."
+      },
+      {
+       "v": 0,
+       "s": "For researchers, this has an obvious consequence for writing. After months or years working on a project, terms that once seemed obscure become second nature, and steps in an argument that required careful justification start to feel self-evident. The result is writing that makes perfect sense to its author, but leaves readers struggling to follow."
+      },
+      {
+       "v": 0,
+       "s": "Now, the usual advice, know your audience, turns out to be surprisingly ineffective, precisely because the curse operates without our awareness. We genuinely believe we are being clear."
+      },
+      {
+       "v": 0,
+       "s": "What does work is getting feedback from real readers. Ask a colleague outside your immediate field to read a draft and tell you where they got lost. Alternatively, put the draft aside for a few weeks. Distance allows you to read your own text more like an outsider would."
+      }
+     ],
+     "qs": [
+      {
+       "id": "l10",
+       "t": "C1",
+       "q": "What is “the curse of knowledge”?",
+       "o": [
+        "Forgetting what we have learned",
+        "Difficulty imagining not knowing something we already know",
+        "Knowing too many technical terms",
+        "Fear of sharing research with others"
+       ],
+       "a": 1
+      },
+      {
+       "id": "l11",
+       "t": "C1",
+       "q": "How does it affect researchers’ writing?",
+       "o": [
+        "They leave out explanations that readers need",
+        "They write too slowly",
+        "They use too many examples",
+        "They avoid technical terms"
+       ],
+       "a": 0
+      },
+      {
+       "id": "l12",
+       "t": "C1",
+       "q": "Why is the advice “know your audience” ineffective, according to the speaker?",
+       "o": [
+        "Most audiences are too varied",
+        "Writers do not realise they are being unclear",
+        "Readers rarely give feedback",
+        "It takes too much time"
+       ],
+       "a": 1
+      },
+      {
+       "id": "l13",
+       "t": "C1",
+       "q": "Which strategy does the speaker recommend?",
+       "o": [
+        "Using more technical terms",
+        "Writing longer introductions",
+        "Asking a colleague from outside the field to read a draft",
+        "Reading more papers in your own field"
+       ],
+       "a": 2
+      },
+      {
+       "id": "l14",
+       "t": "C1",
+       "q": "What is the purpose of putting a draft aside for a few weeks?",
+       "o": [
+        "To collect more data",
+        "To read it more like an outsider would",
+        "To let the supervisor read it first",
+        "To reduce its length"
+       ],
+       "a": 1
+      }
+     ]
+    }
+   ],
+   "writing": [
+    {
+     "id": "w1",
+     "title": "Task 1 · Email",
+     "level": "B1",
+     "min": 80,
+     "max": 120,
+     "prompt": "You missed last week’s English class. Write an email to your instructor. In your email: apologise for missing the class, explain why you were absent, and ask what you need to do to catch up."
+    },
+    {
+     "id": "w2",
+     "title": "Task 2 · Opinion essay",
+     "level": "B2–C1",
+     "min": 150,
+     "max": 250,
+     "prompt": "Some people believe that master’s students should publish at least one research paper before they graduate. To what extent do you agree or disagree? Give reasons and examples from your own field."
+    }
+   ],
+   "speaking": [
+    {
+     "id": "s1",
+     "title": "Question 1 · About you",
+     "prep": 30,
+     "time": 60,
+     "prompt": "Introduce yourself. Talk about your name, your field of study, and why you chose your master’s programme."
+    },
+    {
+     "id": "s2",
+     "title": "Question 2 · Your research",
+     "prep": 30,
+     "time": 90,
+     "prompt": "Describe your research topic, or a topic you would like to research. What problem does it address, and why is it important?"
+    },
+    {
+     "id": "s3",
+     "title": "Question 3 · Opinion",
+     "prep": 45,
+     "time": 90,
+     "prompt": "Some people say that English is necessary for success in any academic field today. Do you agree? Explain your opinion with reasons and examples."
+    }
+   ]
+  },
+  "builtIn": true,
+  "updatedAt": "2026-12-14T10:00:00Z"
+ },
+ {
+  "id": "beginner",
+  "title": "Beginner test",
+  "titleAr": "اختبار المستوى المبتدئ",
+  "kind": "level",
+  "level": "A1–A2",
+  "scale": "cefr",
+  "passMark": 60,
+  "showResult": false,
+  "description": "Checks basic English (A1–A2): everyday texts, simple conversations, short messages.",
+  "timing": {
+   "mode": "section",
+   "total": 80,
+   "sections": {
+    "reading": 25,
+    "listening": 15,
+    "writing": 30,
+    "speaking": 0
+   }
+  },
+  "security": {
+   "fullscreen": true,
+   "maxViolations": 3,
+   "blockCopy": true,
+   "requireSEB": false,
+   "sebUA": ""
+  },
+  "sections": {
+   "reading": [
+    {
+     "id": "brp1",
+     "title": "Text 1 · Omar’s day",
+     "text": [
+      "Hi! My name is Omar. I am 24 years old and I live in Najaf with my family. I am a student at the university, and I study computer science.",
+      "Every day I get up at seven o’clock and have breakfast with my mother. I go to the university by bus. My classes start at nine and finish at two.",
+      "In the afternoon I study in the library or play football with my friends. On Fridays I visit my grandparents. My favourite food is my grandmother’s dolma."
+     ],
+     "qs": [
+      {
+       "id": "b1",
+       "t": "A1",
+       "q": "Where does Omar live?",
+       "o": [
+        "In Baghdad",
+        "In Najaf",
+        "In Basra",
+        "In Karbala"
+       ],
+       "a": 1
+      },
+      {
+       "id": "b2",
+       "t": "A1",
+       "q": "How does Omar go to the university?",
+       "o": [
+        "By car",
+        "On foot",
+        "By bus",
+        "By taxi"
+       ],
+       "a": 2
+      },
+      {
+       "id": "b3",
+       "t": "A1",
+       "q": "What time do his classes finish?",
+       "o": [
+        "At seven",
+        "At nine",
+        "At two",
+        "At four"
+       ],
+       "a": 2
+      },
+      {
+       "id": "b4",
+       "t": "A2",
+       "q": "What does Omar do on Fridays?",
+       "o": [
+        "He plays football",
+        "He studies in the library",
+        "He visits his grandparents",
+        "He cooks dolma"
+       ],
+       "a": 2
+      },
+      {
+       "id": "b5",
+       "t": "A2",
+       "q": "Who makes Omar’s favourite food?",
+       "o": [
+        "His mother",
+        "His grandmother",
+        "His friend",
+        "Omar"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "id": "brp2",
+     "title": "Text 2 · Lost and found",
+     "text": [
+      "<b>NOTICE — Lost and Found</b>",
+      "A black bag was found in Room 105 on Monday afternoon. Inside the bag there is a blue notebook, a calculator and a phone charger.",
+      "If this is your bag, please come to the Student Office on the ground floor. The office is open from 9:00 to 1:00, Sunday to Thursday. Please bring your student card.",
+      "Bags that are not collected after two weeks will be given to charity."
+     ],
+     "qs": [
+      {
+       "id": "b6",
+       "t": "A2",
+       "q": "Where was the bag found?",
+       "o": [
+        "In the Student Office",
+        "In Room 105",
+        "On the ground floor",
+        "In the library"
+       ],
+       "a": 1
+      },
+      {
+       "id": "b7",
+       "t": "A2",
+       "q": "Which of these is NOT in the bag?",
+       "o": [
+        "A blue notebook",
+        "A calculator",
+        "A phone",
+        "A phone charger"
+       ],
+       "a": 2
+      },
+      {
+       "id": "b8",
+       "t": "A2",
+       "q": "When is the Student Office open?",
+       "o": [
+        "9:00 to 1:00, Sunday to Thursday",
+        "Every afternoon",
+        "Only on Monday",
+        "9:00 to 5:00, every day"
+       ],
+       "a": 0
+      },
+      {
+       "id": "b9",
+       "t": "A2",
+       "q": "What must the owner bring?",
+       "o": [
+        "Money",
+        "The calculator",
+        "A student card",
+        "A letter"
+       ],
+       "a": 2
+      },
+      {
+       "id": "b10",
+       "t": "A2",
+       "q": "What happens if nobody collects the bag after two weeks?",
+       "o": [
+        "It goes to the police",
+        "It is given to charity",
+        "It is sold",
+        "It stays in Room 105"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "id": "brp3",
+     "title": "Part 3 · Grammar and vocabulary",
+     "text": [
+      "Choose the correct word to complete each sentence."
+     ],
+     "qs": [
+      {
+       "id": "b11",
+       "t": "A1",
+       "q": "She ___ a teacher at a primary school.",
+       "o": [
+        "am",
+        "is",
+        "are",
+        "be"
+       ],
+       "a": 1
+      },
+      {
+       "id": "b12",
+       "t": "A1",
+       "q": "They ___ to work every day.",
+       "o": [
+        "go",
+        "goes",
+        "going",
+        "gone"
+       ],
+       "a": 0
+      },
+      {
+       "id": "b13",
+       "t": "A1",
+       "q": "There ___ two books on the table.",
+       "o": [
+        "is",
+        "be",
+        "are",
+        "am"
+       ],
+       "a": 2
+      },
+      {
+       "id": "b14",
+       "t": "A2",
+       "q": "I was born ___ 2001.",
+       "o": [
+        "on",
+        "at",
+        "in",
+        "to"
+       ],
+       "a": 2
+      },
+      {
+       "id": "b15",
+       "t": "A2",
+       "q": "Yesterday we ___ to the market.",
+       "o": [
+        "go",
+        "goes",
+        "going",
+        "went"
+       ],
+       "a": 3
+      },
+      {
+       "id": "b16",
+       "t": "A2",
+       "q": "Can you ___ me the salt, please?",
+       "o": [
+        "pass",
+        "passing",
+        "passed",
+        "to pass"
+       ],
+       "a": 0
+      }
+     ]
+    }
+   ],
+   "listening": [
+    {
+     "id": "blp1",
+     "title": "Recording 1 · Layla",
+     "plays": 2,
+     "lines": [
+      {
+       "v": 1,
+       "s": "Hello, my name is Layla. I'm from Basra, but now I live in Baghdad."
+      },
+      {
+       "v": 1,
+       "s": "I'm a nurse, and I work at a big hospital."
+      },
+      {
+       "v": 1,
+       "s": "I have two brothers and one sister."
+      },
+      {
+       "v": 1,
+       "s": "In my free time I like reading and cooking."
+      }
+     ],
+     "qs": [
+      {
+       "id": "bl1",
+       "t": "A1",
+       "q": "Where is Layla from?",
+       "o": [
+        "Baghdad",
+        "Basra",
+        "Najaf",
+        "Mosul"
+       ],
+       "a": 1
+      },
+      {
+       "id": "bl2",
+       "t": "A1",
+       "q": "What is her job?",
+       "o": [
+        "Teacher",
+        "Doctor",
+        "Nurse",
+        "Student"
+       ],
+       "a": 2
+      },
+      {
+       "id": "bl3",
+       "t": "A1",
+       "q": "How many brothers does she have?",
+       "o": [
+        "One",
+        "Two",
+        "Three",
+        "None"
+       ],
+       "a": 1
+      },
+      {
+       "id": "bl4",
+       "t": "A2",
+       "q": "What does she like doing in her free time?",
+       "o": [
+        "Reading and cooking",
+        "Sport and music",
+        "Shopping",
+        "Watching films"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "id": "blp2",
+     "title": "Recording 2 · At a café",
+     "plays": 2,
+     "lines": [
+      {
+       "v": 0,
+       "s": "Good morning. What would you like?"
+      },
+      {
+       "v": 1,
+       "s": "A cup of tea and a cheese sandwich, please."
+      },
+      {
+       "v": 0,
+       "s": "Small or large tea?"
+      },
+      {
+       "v": 1,
+       "s": "Large, please. How much is that?"
+      },
+      {
+       "v": 0,
+       "s": "That's five thousand dinars."
+      },
+      {
+       "v": 1,
+       "s": "Here you are."
+      },
+      {
+       "v": 0,
+       "s": "Thank you. Your sandwich will be ready in five minutes."
+      }
+     ],
+     "qs": [
+      {
+       "id": "bl5",
+       "t": "A2",
+       "q": "What does the customer order?",
+       "o": [
+        "Coffee and cake",
+        "Tea and a cheese sandwich",
+        "Juice and a sandwich",
+        "Tea and cake"
+       ],
+       "a": 1
+      },
+      {
+       "id": "bl6",
+       "t": "A2",
+       "q": "What size is the tea?",
+       "o": [
+        "Small",
+        "Medium",
+        "Large",
+        "It is not said"
+       ],
+       "a": 2
+      },
+      {
+       "id": "bl7",
+       "t": "A2",
+       "q": "How much does it cost?",
+       "o": [
+        "Five hundred dinars",
+        "Five thousand dinars",
+        "Fifteen thousand dinars",
+        "Fifty thousand dinars"
+       ],
+       "a": 1
+      },
+      {
+       "id": "bl8",
+       "t": "A2",
+       "q": "When will the sandwich be ready?",
+       "o": [
+        "Now",
+        "In five minutes",
+        "In fifteen minutes",
+        "Tomorrow"
+       ],
+       "a": 1
+      }
+     ]
+    }
+   ],
+   "writing": [
+    {
+     "id": "w1",
+     "title": "Task 1 · About you",
+     "level": "A1–A2",
+     "min": 40,
+     "max": 70,
+     "prompt": "Write about yourself: your name, where you live, your family, and what you do every day."
+    },
+    {
+     "id": "w2",
+     "title": "Task 2 · An invitation",
+     "level": "A2",
+     "min": 50,
+     "max": 80,
+     "prompt": "Write a short message to a friend. Invite them to your home for dinner. Say which day, what time, and what food you will cook."
+    }
+   ],
+   "speaking": [
+    {
+     "id": "s1",
+     "title": "Question 1 · Family",
+     "prep": 20,
+     "time": 45,
+     "prompt": "Tell me about your family."
+    },
+    {
+     "id": "s2",
+     "title": "Question 2 · Home",
+     "prep": 20,
+     "time": 45,
+     "prompt": "Describe your house or flat."
+    },
+    {
+     "id": "s3",
+     "title": "Question 3 · Weekend",
+     "prep": 20,
+     "time": 60,
+     "prompt": "What do you like doing at the weekend? Why?"
+    }
+   ]
+  },
+  "builtIn": true,
+  "updatedAt": "2026-12-14T10:00:00Z"
+ },
+ {
+  "id": "intermediate",
+  "title": "Intermediate test",
+  "titleAr": "اختبار المستوى المتوسط",
+  "kind": "level",
+  "level": "B1–B2",
+  "scale": "cefr",
+  "passMark": 60,
+  "showResult": false,
+  "description": "Checks independent use of English (B1–B2): articles, announcements, discussions, emails and essays.",
+  "timing": {
+   "mode": "section",
+   "total": 110,
+   "sections": {
+    "reading": 35,
+    "listening": 20,
+    "writing": 45,
+    "speaking": 0
+   }
+  },
+  "security": {
+   "fullscreen": true,
+   "maxViolations": 3,
+   "blockCopy": true,
+   "requireSEB": false,
+   "sebUA": ""
+  },
+  "sections": {
+   "reading": [
+    {
+     "id": "irp1",
+     "title": "Text 1 · Learning online",
+     "text": [
+      "Online courses have become very popular in recent years, especially among working adults. They allow people to study at any time and from any place, which is ideal for those who cannot attend classes regularly.",
+      "However, online learning also has some disadvantages. Many students find it difficult to stay motivated without a teacher and classmates around them, and a large number of people who start an online course never finish it.",
+      "Experts suggest that learners should set a fixed study time each week, join online discussion groups, and choose courses that include live sessions with a tutor. These simple steps can make a big difference to how much students learn and whether they complete the course."
+     ],
+     "qs": [
+      {
+       "id": "i1",
+       "t": "B1",
+       "q": "Why are online courses popular with working adults?",
+       "o": [
+        "They are always free",
+        "People can study at any time and from any place",
+        "They are shorter than normal courses",
+        "They do not have exams"
+       ],
+       "a": 1
+      },
+      {
+       "id": "i2",
+       "t": "B1",
+       "q": "What is the main difficulty mentioned?",
+       "o": [
+        "The cost of the internet",
+        "Staying motivated",
+        "Finding a course",
+        "Using a computer"
+       ],
+       "a": 1
+      },
+      {
+       "id": "i3",
+       "t": "B1",
+       "q": "What happens to many people who start an online course?",
+       "o": [
+        "They never finish it",
+        "They take another course",
+        "They become teachers",
+        "They find a better job"
+       ],
+       "a": 0
+      },
+      {
+       "id": "i4",
+       "t": "B2",
+       "q": "Which of these is NOT one of the experts’ suggestions?",
+       "o": [
+        "Setting a fixed study time",
+        "Joining discussion groups",
+        "Choosing courses with live sessions",
+        "Studying only at weekends"
+       ],
+       "a": 3
+      },
+      {
+       "id": "i5",
+       "t": "B2",
+       "q": "What is the writer’s attitude to online learning?",
+       "o": [
+        "Completely positive",
+        "Completely negative",
+        "Balanced: it has advantages and problems",
+        "Not interested"
+       ],
+       "a": 2
+      }
+     ]
+    },
+    {
+     "id": "irp2",
+     "title": "Text 2 · Urban heat islands",
+     "text": [
+      "Cities are often several degrees warmer than the surrounding countryside, a phenomenon known as the urban heat island effect. The main cause is the replacement of natural land with concrete, asphalt and buildings, which absorb heat during the day and release it slowly at night. Waste heat from cars, air conditioners and factories adds to the problem. The consequences are not merely uncomfortable: higher temperatures increase the energy needed for cooling, worsen air quality and pose serious health risks, particularly for elderly people during heatwaves.",
+      "Fortunately, there are practical solutions. Planting trees and creating parks provide shade and cool the air through evaporation. “Cool roofs”, painted white or covered with reflective materials, reduce the amount of heat a building absorbs. Some cities have also introduced green roofs, which are covered with plants. Although these measures require investment, supporters argue that the long-term savings in energy and healthcare costs justify the expense."
+     ],
+     "qs": [
+      {
+       "id": "i6",
+       "t": "B2",
+       "q": "What is the main cause of urban heat islands?",
+       "o": [
+        "Too many people living in cities",
+        "Natural land being replaced by materials that absorb heat",
+        "A lack of rain in cities",
+        "Hot winds from the countryside"
+       ],
+       "a": 1
+      },
+      {
+       "id": "i7",
+       "t": "B2",
+       "q": "Why do cities stay warm at night?",
+       "o": [
+        "Air conditioners are switched off",
+        "Buildings and roads release stored heat slowly",
+        "There are no clouds",
+        "People use more electricity at night"
+       ],
+       "a": 1
+      },
+      {
+       "id": "i8",
+       "t": "B2",
+       "q": "Who is especially at risk during heatwaves?",
+       "o": [
+        "Children",
+        "Elderly people",
+        "Factory workers",
+        "Drivers"
+       ],
+       "a": 1
+      },
+      {
+       "id": "i9",
+       "t": "B2",
+       "q": "How do trees help to cool a city?",
+       "o": [
+        "By blocking the wind",
+        "By providing shade and through evaporation",
+        "By reflecting sunlight like cool roofs",
+        "By reducing traffic"
+       ],
+       "a": 1
+      },
+      {
+       "id": "i10",
+       "t": "B2",
+       "q": "In the last sentence, “justify the expense” means…",
+       "o": [
+        "make the cost worth paying",
+        "reduce the cost",
+        "hide the cost",
+        "increase the cost"
+       ],
+       "a": 0
+      }
+     ]
+    },
+    {
+     "id": "irp3",
+     "title": "Part 3 · Grammar and vocabulary",
+     "text": [
+      "Choose the best option to complete each sentence."
+     ],
+     "qs": [
+      {
+       "id": "i11",
+       "t": "B1",
+       "q": "If I ___ more time, I would learn another language.",
+       "o": [
+        "have",
+        "had",
+        "will have",
+        "would have"
+       ],
+       "a": 1
+      },
+      {
+       "id": "i12",
+       "t": "B1",
+       "q": "She has been working here ___ 2019.",
+       "o": [
+        "for",
+        "since",
+        "from",
+        "during"
+       ],
+       "a": 1
+      },
+      {
+       "id": "i13",
+       "t": "B2",
+       "q": "The report ___ by the committee next week.",
+       "o": [
+        "will review",
+        "is reviewing",
+        "will be reviewed",
+        "reviewed"
+       ],
+       "a": 2
+      },
+      {
+       "id": "i14",
+       "t": "B2",
+       "q": "I’m not used to ___ up so early.",
+       "o": [
+        "get",
+        "getting",
+        "got",
+        "be getting"
+       ],
+       "a": 1
+      },
+      {
+       "id": "i15",
+       "t": "B2",
+       "q": "He suggested ___ the meeting until Monday.",
+       "o": [
+        "to postpone",
+        "postpone",
+        "postponing",
+        "postponed"
+       ],
+       "a": 2
+      },
+      {
+       "id": "i16",
+       "t": "B2",
+       "q": "The results were ___ than we expected.",
+       "o": [
+        "far better",
+        "more better",
+        "much more better",
+        "the best"
+       ],
+       "a": 0
+      }
+     ]
+    }
+   ],
+   "listening": [
+    {
+     "id": "ilp1",
+     "title": "Recording 1 · Conference announcement",
+     "plays": 2,
+     "lines": [
+      {
+       "v": 0,
+       "s": "Good morning, everyone, and welcome to the annual Graduate Research Conference. Before we begin, a few practical notes."
+      },
+      {
+       "v": 0,
+       "s": "The morning sessions will take place here in the main hall, while the afternoon workshops will be held in rooms two hundred and one to two hundred and five, on the second floor."
+      },
+      {
+       "v": 0,
+       "s": "Lunch will be served at one o'clock in the cafeteria. Please remember to bring your conference badge."
+      },
+      {
+       "v": 0,
+       "s": "Presenters are asked to upload their slides at the registration desk at least thirty minutes before their session."
+      },
+      {
+       "v": 0,
+       "s": "Finally, the closing ceremony has been moved forward from five thirty to five o'clock. Thank you, and enjoy the conference."
+      }
+     ],
+     "qs": [
+      {
+       "id": "il1",
+       "t": "B1",
+       "q": "Where will the afternoon workshops be held?",
+       "o": [
+        "In the main hall",
+        "In rooms 201–205 on the second floor",
+        "In the cafeteria",
+        "At the registration desk"
+       ],
+       "a": 1
+      },
+      {
+       "id": "il2",
+       "t": "B1",
+       "q": "What do participants need to bring to lunch?",
+       "o": [
+        "Their slides",
+        "A ticket",
+        "Their conference badge",
+        "Money"
+       ],
+       "a": 2
+      },
+      {
+       "id": "il3",
+       "t": "B1",
+       "q": "When should presenters upload their slides?",
+       "o": [
+        "The day before",
+        "At least thirty minutes before their session",
+        "After lunch",
+        "At five o’clock"
+       ],
+       "a": 1
+      },
+      {
+       "id": "il4",
+       "t": "B1",
+       "q": "What time will the closing ceremony start now?",
+       "o": [
+        "4:30",
+        "5:00",
+        "5:30",
+        "6:00"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "id": "ilp2",
+     "title": "Recording 2 · Two students discuss feedback",
+     "plays": 2,
+     "lines": [
+      {
+       "v": 0,
+       "s": "So, have you looked at the feedback on our draft?"
+      },
+      {
+       "v": 1,
+       "s": "Yes. Overall it was positive, but Dr. Hassan thinks our methodology section is too short."
+      },
+      {
+       "v": 0,
+       "s": "I thought so. We didn't explain why we chose interviews instead of a questionnaire."
+      },
+      {
+       "v": 1,
+       "s": "Exactly. She also wants us to discuss the limitations. The sample was only twelve people."
+      },
+      {
+       "v": 0,
+       "s": "Right. Shall I rewrite the methodology, and you handle the limitations?"
+      },
+      {
+       "v": 1,
+       "s": "Fine, but I'd rather we both read each other's parts before we submit. Last time our terminology was inconsistent."
+      },
+      {
+       "v": 0,
+       "s": "Good point. Let's aim to finish by Thursday, and then swap."
+      }
+     ],
+     "qs": [
+      {
+       "id": "il5",
+       "t": "B2",
+       "q": "What was the main criticism of the draft?",
+       "o": [
+        "It was too long",
+        "The methodology section was too short",
+        "The results were wrong",
+        "The references were missing"
+       ],
+       "a": 1
+      },
+      {
+       "id": "il6",
+       "t": "B2",
+       "q": "What did the students fail to explain?",
+       "o": [
+        "Why they chose interviews",
+        "How long the interviews were",
+        "Who Dr. Hassan is",
+        "When they collected data"
+       ],
+       "a": 0
+      },
+      {
+       "id": "il7",
+       "t": "B2",
+       "q": "What limitation do they need to discuss?",
+       "o": [
+        "The small sample size",
+        "The cost of the study",
+        "The lack of time",
+        "The questionnaire design"
+       ],
+       "a": 0
+      },
+      {
+       "id": "il8",
+       "t": "B2",
+       "q": "Why does the second student want them to read each other’s parts?",
+       "o": [
+        "To save time",
+        "To avoid inconsistent terminology",
+        "Because the supervisor asked them to",
+        "To make the report longer"
+       ],
+       "a": 1
+      },
+      {
+       "id": "il9",
+       "t": "B2",
+       "q": "When do they plan to finish their parts?",
+       "o": [
+        "Today",
+        "By Tuesday",
+        "By Thursday",
+        "Next month"
+       ],
+       "a": 2
+      }
+     ]
+    }
+   ],
+   "writing": [
+    {
+     "id": "w1",
+     "title": "Task 1 · Email to a colleague",
+     "level": "B1",
+     "min": 100,
+     "max": 150,
+     "prompt": "You recently attended a workshop or training course. Write an email to a colleague describing the course, what you learned, and whether you would recommend it."
+    },
+    {
+     "id": "w2",
+     "title": "Task 2 · Essay",
+     "level": "B2",
+     "min": 200,
+     "max": 250,
+     "prompt": "Many universities now offer courses completely online. Discuss the advantages and disadvantages of this trend, and give your own opinion."
+    }
+   ],
+   "speaking": [
+    {
+     "id": "s1",
+     "title": "Question 1 · A new skill",
+     "prep": 30,
+     "time": 60,
+     "prompt": "Describe a skill you learned recently. How did you learn it, and how do you use it?"
+    },
+    {
+     "id": "s2",
+     "title": "Question 2 · A local problem",
+     "prep": 30,
+     "time": 90,
+     "prompt": "Talk about a problem in your city or town and suggest a solution."
+    },
+    {
+     "id": "s3",
+     "title": "Question 3 · Opinion",
+     "prep": 30,
+     "time": 90,
+     "prompt": "Do you think technology makes students better learners? Why or why not?"
+    }
+   ]
+  },
+  "builtIn": true,
+  "updatedAt": "2026-12-14T10:00:00Z"
+ },
+ {
+  "id": "advanced",
+  "title": "Advanced test",
+  "titleAr": "اختبار المستوى المتقدم",
+  "kind": "level",
+  "level": "C1",
+  "scale": "cefr",
+  "passMark": 60,
+  "showResult": false,
+  "description": "Checks proficient academic English (C1): complex arguments, lectures, debates, formal writing.",
+  "timing": {
+   "mode": "section",
+   "total": 130,
+   "sections": {
+    "reading": 40,
+    "listening": 20,
+    "writing": 60,
+    "speaking": 0
+   }
+  },
+  "security": {
+   "fullscreen": true,
+   "maxViolations": 3,
+   "blockCopy": true,
+   "requireSEB": false,
+   "sebUA": ""
+  },
+  "sections": {
+   "reading": [
+    {
+     "id": "arp1",
+     "title": "Text 1 · Decisions by algorithm",
+     "text": [
+      "Algorithms increasingly shape decisions that were once the preserve of human judgement, from screening job applicants to allocating medical resources. Their advocates point to consistency and speed: an algorithm does not tire, and it applies the same criteria to every case. Yet this apparent neutrality can be misleading. Because many systems learn from historical data, they may reproduce, and even amplify, patterns of past discrimination embedded in that data. A hiring tool trained on a company’s previous recruitment decisions, for instance, may learn to favour candidates who resemble those already employed.",
+      "Compounding the problem is opacity. Complex models can be difficult even for their designers to interpret, which makes it hard for an affected individual to understand, let alone challenge, a decision. Some jurisdictions have responded by requiring organisations to explain automated decisions or to keep a human “in the loop”. Critics counter that nominal human oversight may amount to little more than rubber-stamping if the reviewer lacks the time or expertise to question the system’s output.",
+      "What emerges is not a straightforward choice between human and machine judgement, both of which are fallible, but a question of accountability: who answers for a decision, and how it can be scrutinised."
+     ],
+     "qs": [
+      {
+       "id": "a1",
+       "t": "C1",
+       "q": "What is the main argument of those who support algorithmic decisions?",
+       "o": [
+        "They are cheaper than humans",
+        "They are consistent and fast",
+        "They are always fair",
+        "They are easy to understand"
+       ],
+       "a": 1
+      },
+      {
+       "id": "a2",
+       "t": "C1",
+       "q": "Why can an algorithm’s neutrality be misleading?",
+       "o": [
+        "It is designed by biased programmers",
+        "It may learn discrimination present in historical data",
+        "It works too slowly",
+        "It ignores the criteria it is given"
+       ],
+       "a": 1
+      },
+      {
+       "id": "a3",
+       "t": "C1",
+       "q": "What does the hiring-tool example suggest?",
+       "o": [
+        "The tool may favour applicants similar to current staff",
+        "The tool rejects every applicant",
+        "The tool is more accurate than humans",
+        "The tool cannot read applications"
+       ],
+       "a": 0
+      },
+      {
+       "id": "a4",
+       "t": "C1",
+       "q": "“Compounding the problem” is closest in meaning to…",
+       "o": [
+        "solving the problem",
+        "explaining the problem",
+        "making the problem worse",
+        "hiding the problem"
+       ],
+       "a": 2
+      },
+      {
+       "id": "a5",
+       "t": "C1",
+       "q": "What is the critics’ objection to human oversight?",
+       "o": [
+        "Humans are slower than machines",
+        "It may be superficial if reviewers lack time or expertise",
+        "It is illegal in some places",
+        "It makes decisions too expensive"
+       ],
+       "a": 1
+      },
+      {
+       "id": "a6",
+       "t": "C1",
+       "q": "What does the writer conclude?",
+       "o": [
+        "Humans should make all decisions",
+        "Machines should make all decisions",
+        "The key issue is accountability and scrutiny",
+        "Algorithms should be banned"
+       ],
+       "a": 2
+      }
+     ]
+    },
+    {
+     "id": "arp2",
+     "title": "Text 2 · The value of boredom",
+     "text": [
+      "For most of us, boredom is an unwelcome state, something to be eliminated as quickly as possible, usually by reaching for a phone. Yet a number of psychologists argue that boredom serves a useful function. It acts as a signal that our current activity is no longer meeting our needs, prompting us to seek something more meaningful. Some experimental studies have also suggested that people who first complete a dull task go on to perform better on tests of creative thinking, perhaps because a mind left unoccupied begins to wander and make unexpected connections.",
+      "If this is so, the constant availability of digital distraction may carry a hidden cost. By relieving boredom instantly, we may deprive ourselves of the very discomfort that pushes us to reflect, plan or create. The suggestion is not that boredom should be cultivated for its own sake, but that we might tolerate it a little longer before reaching for relief."
+     ],
+     "qs": [
+      {
+       "id": "a7",
+       "t": "C1",
+       "q": "According to some psychologists, what function does boredom serve?",
+       "o": [
+        "It helps us relax",
+        "It signals that we should look for something more meaningful",
+        "It improves our memory",
+        "It reduces stress"
+       ],
+       "a": 1
+      },
+      {
+       "id": "a8",
+       "t": "C1",
+       "q": "What did some experimental studies suggest?",
+       "o": [
+        "Bored people are less creative",
+        "A dull task can be followed by better creative performance",
+        "Phones improve creativity",
+        "Boredom causes poor sleep"
+       ],
+       "a": 1
+      },
+      {
+       "id": "a9",
+       "t": "C1",
+       "q": "What is the “hidden cost” the writer mentions?",
+       "o": [
+        "The price of smartphones",
+        "Losing the benefits that boredom can bring",
+        "Time wasted on dull tasks",
+        "Poor performance at work"
+       ],
+       "a": 1
+      },
+      {
+       "id": "a10",
+       "t": "C1",
+       "q": "The phrase “perhaps because…” shows that the explanation is…",
+       "o": [
+        "certain",
+        "tentative",
+        "the writer’s own experiment",
+        "rejected by the writer"
+       ],
+       "a": 1
+      },
+      {
+       "id": "a11",
+       "t": "C1",
+       "q": "What does the writer recommend?",
+       "o": [
+        "Making ourselves bored deliberately",
+        "Avoiding phones completely",
+        "Tolerating boredom a little longer",
+        "Doing more dull tasks at work"
+       ],
+       "a": 2
+      }
+     ]
+    },
+    {
+     "id": "arp3",
+     "title": "Part 3 · Grammar and vocabulary",
+     "text": [
+      "Choose the best option to complete each sentence."
+     ],
+     "qs": [
+      {
+       "id": "a12",
+       "t": "C1",
+       "q": "Hardly ___ the lecture begun when the fire alarm went off.",
+       "o": [
+        "has",
+        "had",
+        "did",
+        "was"
+       ],
+       "a": 1
+      },
+      {
+       "id": "a13",
+       "t": "C1",
+       "q": "Not only ___ the deadline, but they also exceeded the budget.",
+       "o": [
+        "they missed",
+        "did they miss",
+        "they did miss",
+        "missed they"
+       ],
+       "a": 1
+      },
+      {
+       "id": "a14",
+       "t": "C1",
+       "q": "The proposal was rejected on the ___ that it was too costly.",
+       "o": [
+        "reasons",
+        "basis of",
+        "grounds",
+        "causes"
+       ],
+       "a": 2
+      },
+      {
+       "id": "a15",
+       "t": "C1",
+       "q": "Had I known about the delay, I ___ a later train.",
+       "o": [
+        "would take",
+        "will take",
+        "would have taken",
+        "had taken"
+       ],
+       "a": 2
+      },
+      {
+       "id": "a16",
+       "t": "C1",
+       "q": "The new findings ___ doubt on earlier assumptions.",
+       "o": [
+        "throw",
+        "cast",
+        "put",
+        "make"
+       ],
+       "a": 1
+      },
+      {
+       "id": "a17",
+       "t": "C1",
+       "q": "She is widely regarded ___ a leading expert in the field.",
+       "o": [
+        "as",
+        "like",
+        "for",
+        "to"
+       ],
+       "a": 0
+      }
+     ]
+    }
+   ],
+   "listening": [
+    {
+     "id": "alp1",
+     "title": "Recording 1 · A lecture on recognition in science",
+     "plays": 2,
+     "lines": [
+      {
+       "v": 0,
+       "s": "In nineteen sixty-eight, the sociologist Robert Merton described what he called the Matthew effect in science. The idea is that eminent scientists tend to receive disproportionate credit for their contributions, while lesser-known researchers receive comparatively little, even when their work is of similar quality."
+      },
+      {
+       "v": 0,
+       "s": "When a famous and an unknown scientist publish similar findings, or co-author a paper, it is often the famous name that is remembered and cited."
+      },
+      {
+       "v": 0,
+       "s": "The effect is self-reinforcing. Recognition brings funding, students and invitations, which in turn make further success more likely."
+      },
+      {
+       "v": 0,
+       "s": "Merton noted that this can have a positive side. The work of prominent scientists is more widely read, so important ideas spread faster. But the cost is borne by early-career researchers, whose contributions may be overlooked, and by science as a whole, which may miss valuable work simply because of who produced it."
+      },
+      {
+       "v": 0,
+       "s": "Some journals have responded by experimenting with anonymous review, in which reviewers are not told the authors' names."
+      }
+     ],
+     "qs": [
+      {
+       "id": "al1",
+       "t": "C1",
+       "q": "What does the Matthew effect describe?",
+       "o": [
+        "Famous scientists receive more credit than others for similar work",
+        "Young scientists publish more papers",
+        "Co-authored papers are cited less",
+        "Scientists prefer to work alone"
+       ],
+       "a": 0
+      },
+      {
+       "id": "al2",
+       "t": "C1",
+       "q": "Why is the effect described as self-reinforcing?",
+       "o": [
+        "Famous scientists review their own work",
+        "Recognition brings resources that lead to more success",
+        "Journals only accept famous authors",
+        "Students avoid famous supervisors"
+       ],
+       "a": 1
+      },
+      {
+       "id": "al3",
+       "t": "C1",
+       "q": "What positive side did Merton note?",
+       "o": [
+        "Important ideas spread faster",
+        "Young researchers get more funding",
+        "Science becomes cheaper",
+        "Fewer papers are published"
+       ],
+       "a": 0
+      },
+      {
+       "id": "al4",
+       "t": "C1",
+       "q": "Who bears the cost, according to the speaker?",
+       "o": [
+        "Journals and publishers",
+        "Early-career researchers and science as a whole",
+        "Famous scientists",
+        "Universities"
+       ],
+       "a": 1
+      },
+      {
+       "id": "al5",
+       "t": "C1",
+       "q": "How have some journals responded?",
+       "o": [
+        "By publishing only famous authors",
+        "By paying reviewers",
+        "By hiding authors’ names from reviewers",
+        "By limiting co-authorship"
+       ],
+       "a": 2
+      }
+     ]
+    },
+    {
+     "id": "alp2",
+     "title": "Recording 2 · Two academics on virtual conferences",
+     "plays": 2,
+     "lines": [
+      {
+       "v": 0,
+       "s": "I'll admit I was sceptical about virtual conferences at first, but the attendance figures are hard to argue with. We had researchers joining from countries where they could never have afforded the travel."
+      },
+      {
+       "v": 1,
+       "s": "Access is certainly the strongest argument. My concern is what gets lost. Half the value of a conference happens in the corridors, in the chance conversations that turn into collaborations."
+      },
+      {
+       "v": 0,
+       "s": "Granted, but those conversations have always favoured people who are already well connected. Newcomers often stand at the edge of the room."
+      },
+      {
+       "v": 1,
+       "s": "That's fair. Perhaps the answer is a hybrid model, as long as online participants aren't treated as second-class attendees."
+      },
+      {
+       "v": 0,
+       "s": "Agreed. The technology is the easy part. The culture is harder to change."
+      }
+     ],
+     "qs": [
+      {
+       "id": "al6",
+       "t": "C1",
+       "q": "What changed the first speaker’s mind about virtual conferences?",
+       "o": [
+        "Lower costs for organisers",
+        "Researchers joining who could not afford to travel",
+        "Better technology",
+        "Shorter presentations"
+       ],
+       "a": 1
+      },
+      {
+       "id": "al7",
+       "t": "C1",
+       "q": "What is the second speaker’s main concern?",
+       "o": [
+        "Poor internet connections",
+        "The loss of informal conversations",
+        "High registration fees",
+        "Too many participants"
+       ],
+       "a": 1
+      },
+      {
+       "id": "al8",
+       "t": "C1",
+       "q": "How does the first speaker respond to that concern?",
+       "o": [
+        "Informal networking has always favoured the well connected",
+        "Corridor conversations are a waste of time",
+        "Newcomers prefer online events",
+        "Collaborations never start at conferences"
+       ],
+       "a": 0
+      },
+      {
+       "id": "al9",
+       "t": "C1",
+       "q": "What do the speakers agree on?",
+       "o": [
+        "Returning to in-person conferences only",
+        "A hybrid model that treats online participants equally",
+        "Cancelling conferences",
+        "Charging online participants less"
+       ],
+       "a": 1
+      },
+      {
+       "id": "al10",
+       "t": "C1",
+       "q": "What does “the technology is the easy part” imply?",
+       "o": [
+        "Changing attitudes is harder than solving technical problems",
+        "The technology is cheap",
+        "Online conferences need no planning",
+        "Technology will improve quickly"
+       ],
+       "a": 0
+      }
+     ]
+    }
+   ],
+   "writing": [
+    {
+     "id": "w1",
+     "title": "Task 1 · Formal proposal email",
+     "level": "C1",
+     "min": 150,
+     "max": 200,
+     "prompt": "Write a formal email to the head of your department proposing one change that would improve the research environment for postgraduate students. Explain the problem, your proposal, and its expected benefits."
+    },
+    {
+     "id": "w2",
+     "title": "Task 2 · Critical essay",
+     "level": "C1",
+     "min": 250,
+     "max": 300,
+     "prompt": "“Universities should prioritise research that has immediate practical applications.” Critically discuss this statement."
+    }
+   ],
+   "speaking": [
+    {
+     "id": "s1",
+     "title": "Question 1 · Your field",
+     "prep": 45,
+     "time": 90,
+     "prompt": "Describe a piece of research that changed the way you think about your field. Why was it important to you?"
+    },
+    {
+     "id": "s2",
+     "title": "Question 2 · Open access",
+     "prep": 45,
+     "time": 120,
+     "prompt": "Some people argue that all academic research should be free for everyone to read. What are the benefits and the drawbacks of this idea?"
+    },
+    {
+     "id": "s3",
+     "title": "Question 3 · The future",
+     "prep": 45,
+     "time": 120,
+     "prompt": "How might artificial intelligence change higher education in the next ten years? Give reasons and examples."
+    }
+   ]
+  },
+  "builtIn": true,
+  "updatedAt": "2026-12-14T10:00:00Z"
+ },
+ {
+  "id": "ielts",
+  "title": "IELTS-style Academic practice test",
+  "titleAr": "اختبار تدريبي بنمط IELTS الأكاديمي",
+  "kind": "ielts",
+  "level": "Band 4–8",
+  "scale": "ielts",
+  "passMark": null,
+  "showResult": false,
+  "description": "A shortened practice test in the format of IELTS Academic, with an estimated band score. It is not an official IELTS test.",
+  "timing": {
+   "mode": "section",
+   "total": 120,
+   "sections": {
+    "reading": 25,
+    "listening": 15,
+    "writing": 60,
+    "speaking": 0
+   }
+  },
+  "security": {
+   "fullscreen": true,
+   "maxViolations": 3,
+   "blockCopy": true,
+   "requireSEB": false,
+   "sebUA": ""
+  },
+  "sections": {
+   "reading": [
+    {
+     "id": "erp1",
+     "title": "Reading passage · Vertical farming",
+     "text": [
+      "<b>A</b> As the world’s urban population grows, so does interest in vertical farming: the practice of growing crops in stacked layers, usually indoors, under artificial light. Supporters argue that it could allow cities to produce more of their own food, reducing the distance that fresh produce must travel from farm to plate.",
+      "<b>B</b> The method offers several advantages over conventional agriculture. Because conditions such as temperature, humidity and light are carefully controlled, crops can be grown all year round, regardless of the weather outside. Many vertical farms use hydroponic systems, in which plants grow in nutrient-rich water rather than soil, and recirculate that water, so that they use far less of it than traditional fields. The enclosed environment also reduces the need for pesticides.",
+      "<b>C</b> However, vertical farming faces significant obstacles. The most serious is energy. Sunlight is free, whereas the LED lighting and climate control on which indoor farms depend are not, and electricity can account for a large share of operating costs. As a result, the crops grown commercially in this way tend to be fast-growing, high-value plants such as leafy greens and herbs. Staple crops like wheat and rice, which require large areas and long growing periods, are generally not considered economically viable.",
+      "<b>D</b> Several vertical farming companies have closed in recent years, a reminder that the business model remains unproven at a large scale. Supporters nevertheless point out that the cost of LED lighting has fallen considerably over the past decade, and that farms powered by renewable energy could reduce both costs and emissions. Whether vertical farming becomes a major part of the food system or remains a niche will depend largely on these economic factors."
+     ],
+     "qs": [
+      {
+       "id": "e1",
+       "t": "B1",
+       "q": "What is the main purpose of paragraph B?",
+       "o": [
+        "To describe the history of vertical farming",
+        "To explain the benefits of vertical farming",
+        "To compare vertical farms in different countries",
+        "To criticise traditional agriculture"
+       ],
+       "a": 1
+      },
+      {
+       "id": "e2",
+       "t": "B2",
+       "q": "Why are leafy greens and herbs commonly grown in vertical farms?",
+       "o": [
+        "They need little light",
+        "They grow fast and have a high value",
+        "They are easy to transport",
+        "They cannot grow outdoors"
+       ],
+       "a": 1
+      },
+      {
+       "id": "e3",
+       "t": "B2",
+       "q": "According to the passage, what is the most serious obstacle for vertical farming?",
+       "o": [
+        "A lack of space",
+        "The cost of energy",
+        "Pests and diseases",
+        "A shortage of water"
+       ],
+       "a": 1
+      },
+      {
+       "id": "e4",
+       "t": "C1",
+       "q": "What is the writer’s view of the future of vertical farming?",
+       "o": [
+        "It will certainly replace traditional farming",
+        "It has already failed",
+        "It depends mainly on economic factors",
+        "It will only succeed in rural areas"
+       ],
+       "a": 2
+      },
+      {
+       "id": "e5",
+       "t": "B1",
+       "q": "Statement: Vertical farms can produce crops in any season.",
+       "o": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "a": 0
+      },
+      {
+       "id": "e6",
+       "t": "B2",
+       "q": "Statement: Hydroponic systems use more water than traditional fields.",
+       "o": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "a": 1
+      },
+      {
+       "id": "e7",
+       "t": "B2",
+       "q": "Statement: Vertical farms are more common in Asia than in Europe.",
+       "o": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "a": 2
+      },
+      {
+       "id": "e8",
+       "t": "B2",
+       "q": "Statement: Wheat is widely grown in vertical farms for commercial sale.",
+       "o": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "a": 1
+      },
+      {
+       "id": "e9",
+       "t": "C1",
+       "q": "Statement: The price of LED lighting has decreased over the past ten years.",
+       "o": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "a": 0
+      },
+      {
+       "id": "e10",
+       "t": "C1",
+       "q": "Statement: The first vertical farm was built in the 1990s.",
+       "o": [
+        "TRUE",
+        "FALSE",
+        "NOT GIVEN"
+       ],
+       "a": 2
+      }
+     ]
+    }
+   ],
+   "listening": [
+    {
+     "id": "elp1",
+     "title": "Part 1 · Joining a library",
+     "plays": 1,
+     "lines": [
+      {
+       "v": 1,
+       "s": "Good afternoon, City Library. How can I help you?"
+      },
+      {
+       "v": 0,
+       "s": "Hi, I'd like to become a member. What do I need to do?"
+      },
+      {
+       "v": 1,
+       "s": "You'll need to fill in a form, and bring a photo ID and proof of address, such as a utility bill."
+      },
+      {
+       "v": 0,
+       "s": "Is there a fee?"
+      },
+      {
+       "v": 1,
+       "s": "Membership is free for residents, but there's a charge of fifteen thousand dinars a year if you live outside the city."
+      },
+      {
+       "v": 0,
+       "s": "I live in the city centre, so that's fine. How many books can I borrow?"
+      },
+      {
+       "v": 1,
+       "s": "Up to six books at a time, for three weeks. You can renew them online twice."
+      },
+      {
+       "v": 0,
+       "s": "And are you open on Fridays?"
+      },
+      {
+       "v": 1,
+       "s": "Yes, from two in the afternoon until eight in the evening."
+      }
+     ],
+     "qs": [
+      {
+       "id": "el1",
+       "t": "B1",
+       "q": "What must the caller bring to join?",
+       "o": [
+        "A photo ID and proof of address",
+        "A student card",
+        "Two photographs",
+        "A letter from an employer"
+       ],
+       "a": 0
+      },
+      {
+       "id": "el2",
+       "t": "B1",
+       "q": "Who has to pay a membership fee?",
+       "o": [
+        "Everyone",
+        "Students",
+        "People who live outside the city",
+        "Nobody"
+       ],
+       "a": 2
+      },
+      {
+       "id": "el3",
+       "t": "B1",
+       "q": "How many books can a member borrow at a time?",
+       "o": [
+        "Three",
+        "Six",
+        "Eight",
+        "Fifteen"
+       ],
+       "a": 1
+      },
+      {
+       "id": "el4",
+       "t": "B2",
+       "q": "How long can books be borrowed for, before renewing?",
+       "o": [
+        "Two weeks",
+        "Three weeks",
+        "Six weeks",
+        "One month"
+       ],
+       "a": 1
+      },
+      {
+       "id": "el5",
+       "t": "B2",
+       "q": "What are the library’s opening hours on Fridays?",
+       "o": [
+        "9 a.m. to 1 p.m.",
+        "2 p.m. to 8 p.m.",
+        "2 p.m. to 6 p.m.",
+        "It is closed"
+       ],
+       "a": 1
+      }
+     ]
+    },
+    {
+     "id": "elp2",
+     "title": "Part 4 · A lecture on animal sleep",
+     "plays": 1,
+     "lines": [
+      {
+       "v": 0,
+       "s": "Today we're looking at how animals sleep, and why sleep seems to be so universal. Almost every animal that scientists have studied shows some form of sleep, which suggests that it serves a fundamental purpose."
+      },
+      {
+       "v": 0,
+       "s": "Yet the way animals sleep varies enormously. Dolphins, for example, must come to the surface to breathe, so they cannot afford to become fully unconscious. Instead, they rest one half of the brain at a time, while the other half stays alert. This is known as unihemispheric sleep."
+      },
+      {
+       "v": 0,
+       "s": "Some birds use a similar strategy. Researchers who attached small recording devices to frigatebirds found that these birds can sleep while flying, often with one half of the brain at a time, although they sleep far less in the air than they do on land."
+      },
+      {
+       "v": 0,
+       "s": "Large grazing animals such as giraffes, by contrast, sleep for only a few hours a day, in short periods, probably because they need a lot of time to feed and must stay alert to predators."
+      },
+      {
+       "v": 0,
+       "s": "What all of this tells us is that evolution has found many different ways to fit sleep around the demands of survival."
+      }
+     ],
+     "qs": [
+      {
+       "id": "el6",
+       "t": "B2",
+       "q": "Why do scientists think sleep serves a fundamental purpose?",
+       "o": [
+        "Almost all animals studied show some form of sleep",
+        "Sleep helps animals grow",
+        "Animals die without sleep",
+        "Sleep is the same in all animals"
+       ],
+       "a": 0
+      },
+      {
+       "id": "el7",
+       "t": "B2",
+       "q": "Why can’t dolphins become fully unconscious?",
+       "o": [
+        "They are afraid of predators",
+        "They must come to the surface to breathe",
+        "They need to feed at night",
+        "They live in cold water"
+       ],
+       "a": 1
+      },
+      {
+       "id": "el8",
+       "t": "C1",
+       "q": "What did researchers discover about frigatebirds?",
+       "o": [
+        "They never sleep",
+        "They can sleep while flying but sleep less than on land",
+        "They only sleep on land",
+        "They sleep with both halves of the brain while flying"
+       ],
+       "a": 1
+      },
+      {
+       "id": "el9",
+       "t": "C1",
+       "q": "Why do giraffes probably sleep so little?",
+       "o": [
+        "They need time to feed and must watch for predators",
+        "They are too tall to lie down",
+        "They sleep only in winter",
+        "They are mostly active at night"
+       ],
+       "a": 0
+      },
+      {
+       "id": "el10",
+       "t": "C1",
+       "q": "What is the speaker’s main point?",
+       "o": [
+        "Sleep is not important for most animals",
+        "Evolution has adapted sleep to the needs of survival",
+        "Birds sleep more than mammals",
+        "Unihemispheric sleep is the most common type"
+       ],
+       "a": 1
+      }
+     ]
+    }
+   ],
+   "writing": [
+    {
+     "id": "w1",
+     "title": "Writing Task 1",
+     "level": "IELTS",
+     "min": 150,
+     "max": 220,
+     "prompt": "The table below shows the percentage of households with internet access in four countries in 2005, 2010, 2015 and 2020. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words. (Spend about 20 minutes on this task.)",
+     "table": {
+      "caption": "Households with internet access (%) — practice data, not real statistics",
+      "head": [
+       "Country",
+       "2005",
+       "2010",
+       "2015",
+       "2020"
+      ],
+      "rows": [
+       [
+        "Country A",
+        "22",
+        "48",
+        "71",
+        "89"
+       ],
+       [
+        "Country B",
+        "55",
+        "70",
+        "82",
+        "90"
+       ],
+       [
+        "Country C",
+        "8",
+        "15",
+        "34",
+        "61"
+       ],
+       [
+        "Country D",
+        "40",
+        "43",
+        "47",
+        "52"
+       ]
+      ]
+     }
+    },
+    {
+     "id": "w2",
+     "title": "Writing Task 2",
+     "level": "IELTS",
+     "min": 250,
+     "max": 350,
+     "prompt": "Some people think that governments should invest more in public transport than in building new roads. To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience. Write at least 250 words. (Spend about 40 minutes on this task.)"
+    }
+   ],
+   "speaking": [
+    {
+     "id": "s1",
+     "title": "Part 1 · Introduction",
+     "prep": 5,
+     "time": 45,
+     "prompt": "Let’s talk about your studies. What are you studying, and why did you choose this subject?"
+    },
+    {
+     "id": "s2",
+     "title": "Part 2 · Long turn",
+     "prep": 60,
+     "time": 120,
+     "prompt": "Describe a teacher who has influenced you. You should say: who this teacher was, what subject they taught, what was special about them, and explain how this teacher influenced you."
+    },
+    {
+     "id": "s3",
+     "title": "Part 3 · Discussion",
+     "prep": 10,
+     "time": 90,
+     "prompt": "Do you think the role of teachers will change in the future? Why or why not?"
+    }
+   ]
+  },
+  "builtIn": true,
+  "updatedAt": "2026-12-14T10:00:00Z"
+ }
+]

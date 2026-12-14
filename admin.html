@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>EPT admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#5b6670,#9fb0ba);--red:#e3120b;--slate:light-dark(#2e6f8e,#6fb3d2);--panel:light-dark(#e3ecf0,#182730);--line:light-dark(#cfd9de,#2a3b45);--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(30px,5vw,44px)}h2{font-size:clamp(23px,3.4vw,30px)}h3{font-size:19px}
+.ar{font-family:"Noto Naskh Arabic",Tahoma,sans-serif;direction:rtl}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button,select,input,textarea{font:inherit}
+button{min-height:44px;padding:0 18px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}button.red{background:var(--red);border-color:var(--red);color:#fff}
+button.sm{min-height:34px;padding:0 12px;font-size:14px}button.link{border:0;background:none;color:var(--slate);padding:0;min-height:0;font-weight:500}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+input[type=text],input[type=password],input[type=number],input[type=datetime-local],select,textarea{padding:8px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:16px;width:100%}
+input[type=checkbox]{width:18px;height:18px}textarea{min-height:80px;line-height:1.5}
+.meta{color:var(--mute);font-size:14px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.panel{background:var(--panel);border-radius:10px;padding:18px;margin:16px 0}
+.lv{display:inline-block;min-width:36px;text-align:center;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--slate);color:#fff;font-size:14px}
+.lv.none{background:transparent;color:var(--mute);border:1px dashed var(--line);font-weight:500}.lv.pass{background:var(--ok)}.lv.fail{background:var(--bad)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{border-bottom:1px solid var(--line);padding:16px 0 0}
+.tag{background:var(--red);color:#fff;font-weight:700;padding:4px 10px;font-size:14px;display:inline-block;margin-bottom:10px}
+nav.tabs{display:flex;gap:4px;margin-top:14px;overflow-x:auto}
+nav.tabs a{padding:10px 16px;text-decoration:none;color:var(--mute);font-weight:600;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs a.on{color:var(--ink);border-color:var(--red)}
+nav.tabs a .n{font-size:12px;background:var(--panel);border-radius:10px;padding:1px 7px;margin-left:4px;color:var(--mute)}
+#login{max-width:420px;margin:12vh auto 0}
+</style>
+<header class="mast" id="mast" hidden><div class="wrap">
+ <span class="tag">EPT</span>
+ <div class="row sp"><div><h1 style="margin:0">Exam administration</h1><p class="ar meta" style="margin:.3em 0 0">لوحة إدارة الامتحانات</p></div><div class="row"><span class="meta" id="status"></span><button class="ghost sm" id="refresh">Refresh</button><button class="ghost sm" id="logout">Sign out</button></div></div>
+ <nav class="tabs" id="tabs"><a href="#results">Results<span class="n" id="nR">0</span></a><a href="#exams">Exams<span class="n" id="nE">0</span></a><a href="#students">Students<span class="n" id="nS">0</span></a><a href="#settings">Settings</a></nav>
+</div></header>
+
+<section id="login" class="wrap" hidden>
+ <span class="tag">EPT</span><h1>Exam administration</h1><p class="ar meta">لوحة إدارة الامتحانات — أدخل كلمة المرور</p>
+ <form id="lf" class="panel"><label for="pw"><b>Password</b></label><input type="password" id="pw" autocomplete="current-password" style="margin-top:8px">
+ <div class="row" style="margin-top:14px"><button class="red" id="lb">Sign in</button><span class="meta" id="lerr"></span></div></form>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:600;color:var(--mute)}
+tr.pick{cursor:pointer}tr.pick:hover,tr.pick.sel{background:var(--panel)}
+.scroll{overflow-x:auto}.src{font-size:11px;color:var(--mute);display:block;margin-top:2px}
+.big{font-family:"Source Serif 4",serif;font-size:42px;font-weight:700;line-height:1}
+.det{border:2px solid var(--line);border-radius:12px;padding:20px;margin:26px 0 60px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media(max-width:760px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sk{background:var(--panel);border-radius:10px;padding:14px;border-top:4px solid var(--slate)}.sk b{display:block;font-size:14px;color:var(--mute)}
+.sk .v{font-family:"Source Serif 4",serif;font-size:28px;font-weight:700}
+.finalbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:var(--panel);border-radius:12px;padding:20px;border-left:6px solid var(--red)}
+.tx{white-space:pre-wrap;background:var(--panel);padding:12px;border-radius:6px;font-size:15px}
+.fb{border-left:4px solid var(--slate);padding:8px 14px;background:var(--panel);border-radius:0 6px 6px 0;font-size:15px}.fb ul{margin:.3em 0;padding-inline-start:20px}
+.tiers{display:flex;gap:8px;flex-wrap:wrap;font-size:13px}.tiers span{background:var(--panel);padding:3px 8px;border-radius:4px}
+details summary{cursor:pointer;color:var(--slate);font-size:14px;margin:6px 0}
+.drop{display:block;border:2px dashed var(--slate);border-radius:10px;padding:16px;text-align:center;cursor:pointer;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.card{border:1.5px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:6px;border-top:4px solid var(--slate)}.card.ielts{border-top-color:var(--red)}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}.fg label{font-size:14px;font-weight:600}
+.item{border:1.5px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;background:var(--bg)}
+.qed{border-left:3px solid var(--slate);padding:6px 0 6px 12px;margin:10px 0}
+.opts{display:grid;grid-template-columns:28px minmax(0,1fr) 34px;gap:6px;align-items:center;margin-top:6px}
+.dirty{color:var(--red);font-weight:600}
+.copybox{white-space:pre-wrap;background:var(--panel);padding:12px;border-radius:6px;font-size:14px;max-height:260px;overflow:auto}
+.busy{opacity:.6;pointer-events:none}
+@media print{body *{visibility:hidden}#det,#det *{visibility:visible}#det{position:absolute;left:0;top:0;width:100%}.noprint,.noprint *{display:none!important}.det{border:0}}
+</style>
+<main class="wrap" id="view" style="padding-bottom:60px"></main>
+
+<script>/* ===== EPT shared scoring (used by the server and the admin page) ===== */
+var EPT_SK = ['reading', 'listening', 'writing', 'speaking'];
+var EPT_TIERS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+var EPT_NLV = ['', 'A1', 'A2', 'B1', 'B2', 'C1'];
+var EPT_LVN = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5 };
+var EPT_RUB = {
+  cefr: {
+    max: 5, scaleTxt: '0 = no answer · 1 = A1 · 2 = A2 · 3 = B1 · 4 = B2 · 5 = C1 or above',
+    writing: [['task', 'Task achievement', 'All parts covered, right length and register'], ['coherence', 'Coherence & cohesion', 'Organisation, paragraphing, linking'], ['vocabulary', 'Vocabulary', 'Range, precision, spelling'], ['grammar', 'Grammar', 'Range and accuracy']],
+    speaking: [['fluency', 'Fluency', 'Speaks at length without long pauses'], ['pronunciation', 'Pronunciation', 'Intelligibility, stress, intonation'], ['vocabulary', 'Vocabulary', 'Range and precision'], ['grammar', 'Grammar', 'Range and accuracy'], ['coherence', 'Coherence', 'Ideas organised and relevant']]
+  },
+  ielts: {
+    max: 9, scaleTxt: 'IELTS bands 0–9 (half bands allowed)',
+    writing: [['task', 'Task achievement / response', 'Covers the task requirements'], ['coherence', 'Coherence & cohesion', 'Organisation and linking'], ['vocabulary', 'Lexical resource', 'Range and accuracy of vocabulary'], ['grammar', 'Grammatical range & accuracy', 'Range and accuracy of structures']],
+    speaking: [['fluency', 'Fluency & coherence', 'Speaks at length, logically'], ['vocabulary', 'Lexical resource', 'Range and precision'], ['grammar', 'Grammatical range & accuracy', 'Range and accuracy'], ['pronunciation', 'Pronunciation', 'Intelligibility and features']]
+  }
+};
+function eptLvOf(a) { return a < 1.5 ? 'A1' : a < 2.5 ? 'A2' : a < 3.5 ? 'B1' : a < 4.5 ? 'B2' : 'C1'; }
+function eptPctLevel(p) { return p < 20 ? 'A1' : p < 40 ? 'A2' : p < 60 ? 'B1' : p < 80 ? 'B2' : 'C1'; }
+// Approximate: scaled from the 40-question IELTS Academic reading/listening conversion
+function eptPctBand(p) { return p >= 97.5 ? 9 : p >= 92.5 ? 8.5 : p >= 87.5 ? 8 : p >= 82.5 ? 7.5 : p >= 75 ? 7 : p >= 67.5 ? 6.5 : p >= 57.5 ? 6 : p >= 47.5 ? 5.5 : p >= 37.5 ? 5 : p >= 32.5 ? 4.5 : p >= 25 ? 4 : p >= 15 ? 3.5 : 3; }
+function eptIeltsRound(x) { var f = x - Math.floor(x); return f < 0.25 ? Math.floor(x) : f < 0.75 ? Math.floor(x) + 0.5 : Math.ceil(x); }
+function eptHas(exam, sk) { return !!(exam && exam.sections && (exam.sections[sk] || []).length); }
+
+function eptMcq(exam, sk, ans) {
+  var by = {}; EPT_TIERS.forEach(function (t) { by[t] = [0, 0]; });
+  var c = 0, n = 0;
+  ((exam.sections || {})[sk] || []).forEach(function (it) {
+    (it.qs || []).forEach(function (q) {
+      var t = by[q.t] ? q.t : 'B1'; by[t][1]++; n++;
+      if (ans && ans[q.id] === q.a) { by[t][0]++; c++; }
+    });
+  });
+  var lv = 'A1';
+  for (var i = 0; i < EPT_TIERS.length; i++) { var x = by[EPT_TIERS[i]]; if (!x[1]) continue; if (x[0] / x[1] >= 0.6) lv = EPT_TIERS[i]; else break; }
+  return { correct: c, total: n, percent: n ? Math.round(c / n * 100) : null, byTier: by, level: n ? lv : null };
+}
+
+// kind: 'writing' | 'speaking'
+function eptRubric(r, exam, kind) {
+  var sc = (exam && exam.scale) || 'cefr', R = EPT_RUB[sc], C = R[kind];
+  var ai = (r.ai || {})[kind] || null, tr = ((r.teacher || {})[kind]) || {};
+  var crit = C.map(function (c) {
+    var k = c[0], t = tr[k], a = ai ? ai[k] : undefined;
+    var has = t !== undefined && t !== null && t !== '';
+    var fin = has ? Number(t) : (typeof a === 'number' ? a : null);
+    return { k: k, name: c[1], desc: c[2], ai: (typeof a === 'number' ? a : null), teacher: has ? Number(t) : null, final: fin };
+  });
+  var ok = crit.every(function (c) { return c.final !== null; });
+  var src = !ok ? 'none' : crit.some(function (c) { return c.teacher !== null; }) ? 'teacher' : 'ai';
+  if (!ok) return { crit: crit, avg: null, pct: null, label: null, band: null, src: src, max: R.max };
+  var avg = crit.reduce(function (p, c) { return p + c.final; }, 0) / crit.length;
+  var pct = Math.round(avg / R.max * 100);
+  if (sc === 'ielts') { var b = eptIeltsRound(avg); return { crit: crit, avg: Math.round(avg * 100) / 100, pct: pct, label: 'Band ' + b, band: b, src: src, max: R.max }; }
+  return { crit: crit, avg: Math.round(avg * 100) / 100, pct: pct, label: eptLvOf(avg), band: null, src: src, max: R.max };
+}
+
+// Full result for one submission: per-skill scores, final grade, level, pass
+function eptFinal(r, exam) {
+  var sc = (exam && exam.scale) || 'cefr', out = { skills: {}, pct: null, label: null, pass: null, complete: false, overridden: false };
+  if (!exam) return out;
+  EPT_SK.forEach(function (sk) {
+    if (!eptHas(exam, sk)) return;
+    if (sk === 'reading' || sk === 'listening') {
+      var a = eptMcq(exam, sk, r.answers || {});
+      out.skills[sk] = { pct: a.percent, label: sc === 'ielts' ? 'Band ' + eptPctBand(a.percent || 0) : a.level, band: sc === 'ielts' ? eptPctBand(a.percent || 0) : null, sub: a.correct + '/' + a.total, detail: a, src: 'auto' };
+    } else {
+      var s = eptRubric(r, exam, sk);
+      out.skills[sk] = { pct: s.pct, label: s.label, band: s.band, sub: s.src === 'ai' ? 'AI' : s.src === 'teacher' ? 'teacher' : '', detail: s, src: s.src };
+    }
+  });
+  var L = Object.keys(out.skills);
+  out.complete = L.length > 0 && L.every(function (k) { return out.skills[k].pct !== null; });
+  if (out.complete) {
+    var W = exam.weights || {}, sw = 0, sum = 0;
+    L.forEach(function (k) { var w = Number(W[k]); if (!(w >= 0)) w = 1; if (W[k] === undefined || W[k] === '') w = 1; sw += w; sum += w * out.skills[k].pct; });
+    out.pct = sw ? Math.round(sum / sw) : null;
+    if (sc === 'ielts') {
+      out.label = 'Band ' + eptIeltsRound(L.reduce(function (p, k) { return p + out.skills[k].band; }, 0) / L.length);
+    } else if (exam.kind === 'placement') {
+      out.label = EPT_NLV[Math.max(1, Math.floor(L.reduce(function (p, k) { return p + (EPT_LVN[out.skills[k].label] || 1); }, 0) / L.length))];
+    } else {
+      out.label = eptPctLevel(out.pct);
+    }
+    if (exam.passMark && sc !== 'ielts' && exam.kind !== 'placement') out.pass = out.pct >= exam.passMark;
+  }
+  var fo = (r.teacher || {}).final;
+  if (fo && (fo.pct !== undefined && fo.pct !== null && fo.pct !== '')) {
+    out.auto = { pct: out.pct, label: out.label, pass: out.pass };
+    out.pct = Number(fo.pct); if (fo.label) out.label = fo.label;
+    if (exam.passMark && sc !== 'ielts' && exam.kind !== 'placement') out.pass = out.pct >= exam.passMark;
+    out.overridden = true;
+  }
+  return out;
+}
+</script>
+<script>
+{
+/* ======================= SETTINGS ======================= */
+const SERVER_URL='https://script.google.com/macros/s/AKfycbyNDu-bb5K_I3cjnhOmCG3SmLwQunvDhqahGHvrrw75qxnD-KDj4vx4DHfK_TxhGgU5/exec';
+/* ======================================================== */
+const SK=EPT_SK,SKN={reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking'},TIERS=EPT_TIERS;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/&lt;(\/?)(b|i|u|br)&gt;/g,'<$1$2>');
+const wordsOf=t=>(String(t||'').match(/[A-Za-z’'-]+/g)||[]);
+const rid=(n=6)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b%32]).join('');
+const clone=o=>JSON.parse(JSON.stringify(o));const fmtDate=s=>s?new Date(s).toLocaleString():'';
+const STUDENT_URL=new URL('./',location.href).href;
+let TOKEN=null;try{TOKEN=sessionStorage.getItem('ept_admin')}catch(_){}
+let EXAMS={},STUDENTS={},USED={},RES=[],SET={},FULL={},route='results',selRes=null,examFilter='',editId=null,draft=null,dirty=false,tdraft=null;
+const status=t=>{$('#status').textContent=t};
+
+async function api(op,data={}){const r=await fetch(SERVER_URL,{method:'POST',body:JSON.stringify({action:'admin',op,token:TOKEN,...data})});const j=await r.json();
+ if(j.error==='not_logged_in'){logout();throw new Error('Session expired — sign in again')}return j}
+
+/* ======================= LOGIN ======================= */
+function showLogin(msg){$('#mast').hidden=true;$('#view').innerHTML='';$('#login').hidden=false;$('#lerr').textContent=msg||'';$('#pw').focus()}
+function logout(){TOKEN=null;try{sessionStorage.removeItem('ept_admin')}catch(_){}showLogin()}
+$('#lf').onsubmit=async e=>{e.preventDefault();$('#lb').disabled=true;$('#lerr').textContent='Checking…';
+ try{const r=await(await fetch(SERVER_URL,{method:'POST',body:JSON.stringify({action:'admin',op:'login',password:$('#pw').value})})).json();
+  if(!r.ok){$('#lerr').textContent=r.error==='wrong_password'?'Wrong password.':r.error;return}
+  TOKEN=r.token;try{sessionStorage.setItem('ept_admin',TOKEN)}catch(_){}$('#pw').value='';start()}
+ catch(_){$('#lerr').textContent='Cannot reach the server. Check the internet connection.'}finally{$('#lb').disabled=false}};
+$('#logout').onclick=logout;$('#refresh').onclick=()=>load();
+
+async function start(){$('#login').hidden=true;$('#mast').hidden=false;await load();go()}
+async function load(silent){if(!silent)status('Loading…');try{const s=await api('state');if(!s.ok)throw new Error(s.error);EXAMS=s.exams||{};STUDENTS=s.students||{};USED=s.used||{};RES=(s.results||[]).sort((a,b)=>String(b.finishedAt||b.receivedAt||'').localeCompare(String(a.finishedAt||a.receivedAt||'')));SET=s.settings||{};
+ $('#nR').textContent=RES.length;$('#nE').textContent=Object.keys(EXAMS).length;$('#nS').textContent=Object.keys(STUDENTS).length;
+ status(`Updated ${new Date().toLocaleTimeString()}${SET.hasKey?'':' · AI grading off: add a Gemini key in Settings'}`);if(!silent||!typing())render()}catch(e){status(e.message)}}
+setInterval(()=>{if(TOKEN&&!document.hidden&&route==='results'&&!typing()&&!tdirty())load(true)},60000);
+function go(){const h=(location.hash||'#results').slice(1);route=['results','exams','students','settings'].includes(h)?h:'results';$$('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+route));render()}
+window.addEventListener('hashchange',go);
+const typing=()=>{const a=document.activeElement;return a&&$('#view').contains(a)&&['INPUT','TEXTAREA','SELECT'].includes(a.tagName)};
+function render(){if(!TOKEN)return;if(route==='results')renderResults();else if(route==='exams')(editId?renderEditor():renderExams());else if(route==='students')renderStudents();else renderSettings()}
+
+/* ======================= RESULTS ======================= */
+const examOf=r=>EXAMS[r.examId||'placement']||null;
+const LV=(x,sub,cls='')=>x?`<span class="lv ${cls}">${esc(x)}</span>${sub?`<span class="src">${esc(sub)}</span>`:''}`:'<span class="lv none">–</span>';
+const finOf=r=>eptFinal(r,examOf(r));
+function needAI(r){const ex=examOf(r);return ex&&['writing','speaking'].some(k=>eptHas(ex,k)&&!r.ai?.[k])}
+function renderResults(){const list=RES.filter(r=>!examFilter||(r.examId||'placement')===examFilter);const pend=RES.filter(needAI).length;
+ $('#view').innerHTML=`
+ <div class="row sp" style="margin-top:22px"><div class="row"><label class="meta" for="ef">Exam</label><select id="ef" style="width:auto"><option value="">All exams</option>${Object.values(EXAMS).map(e=>`<option value="${esc(e.id)}" ${examFilter===e.id?'selected':''}>${esc(e.title)}</option>`).join('')}</select></div>
+ <div class="row"><button class="ghost sm" id="gp" ${SET.hasKey&&pend?'':'disabled'}>AI-grade pending (${pend})</button><button class="ghost sm" id="csv">Download Excel (CSV)</button></div></div>
+ ${SET.hasKey?'':'<div class="panel" style="border-left:4px solid var(--red)"><b>AI grading is off.</b> Add your free Gemini API key in <a href="#settings">Settings</a>. Until then writing and speaking wait for your own marks.</div>'}
+ <div class="scroll" style="margin-top:14px"><table><thead><tr><th>Student</th><th>Exam</th><th>Reading</th><th>Listening</th><th>Writing</th><th>Speaking</th><th>Final grade</th><th>Status</th><th>Integrity</th></tr></thead><tbody>
+ ${list.length?list.map(r=>{const f=finOf(r),c=f.skills;const fl=[r.violations?`${r.violations}× left exam`:'',r.terminated?'ended by system':'',r.blocked?`${r.blocked} blocked`:''].filter(Boolean).join('<br>');
+  const stt=r.reviewed?'<span class="ok">✓ Reviewed</span>':needAI(r)?'<span class="meta">Awaiting AI</span>':f.complete?'Graded':'<span class="meta">Incomplete</span>';
+  return`<tr class="pick ${r.id===selRes?'sel':''}" data-id="${esc(r.id)}"><td><b>${esc(r.student?.name||r.code)}</b><br><span class="meta">${esc(r.code)} · ${esc(fmtDate(r.finishedAt||r.receivedAt))}</span></td><td>${esc(examOf(r)?.title||r.examTitle||'?')}</td>
+  ${SK.map(k=>`<td>${c[k]?LV(c[k].label,(c[k].pct!=null?c[k].pct+'%':'')+(c[k].sub&&!/\//.test(c[k].sub)?' · '+c[k].sub:'')):'<span class="meta">—</span>'}</td>`).join('')}
+  <td>${f.pct!=null?`<b style="font-size:17px">${f.pct}%</b> ${LV(f.label,f.pass===true?'pass':f.pass===false?'fail':'',f.pass===true?'pass':f.pass===false?'fail':'')}`:LV(null)}</td><td>${stt}</td><td class="bad" style="font-size:13px">${fl}</td></tr>`}).join(''):`<tr><td colspan="9" class="meta">No results yet. They appear here as soon as students submit.</td></tr>`}
+ </tbody></table></div><section id="det"></section>`;
+ $('#ef').onchange=e=>{examFilter=e.target.value;renderResults()};
+ $('#gp').onclick=async()=>{const b=$('#gp');b.disabled=true;b.textContent='Grading… (up to 4 min)';try{const r=await api('gradePending');status(`AI graded ${r.graded?.length||0} submission(s)`)}catch(e){status(e.message)}await load()};
+ $('#csv').onclick=csv;
+ $$('tr.pick').forEach(t=>t.onclick=()=>openResult(t.dataset.id));
+ if(selRes)renderDetail()}
+async function openResult(id){selRes=id;tdraft=null;$$('tr.pick').forEach(t=>t.classList.toggle('sel',t.dataset.id===id));$('#det').innerHTML='<p class="meta">Loading…</p>';$('#det').scrollIntoView({behavior:'smooth'});
+ try{const j=await api('result',{id});FULL[id]=j.result;renderDetail()}catch(e){$('#det').innerHTML=`<p class="bad">${esc(e.message)}</p>`}}
+const tdirty=()=>!!(tdraft&&tdraft._dirty);
+function cur(){const s=RES.find(x=>x.id===selRes);const f=FULL[selRes];if(!s||!f)return null;if(!tdraft){tdraft={teacher:clone(f.teacher||{}),note:f.note||'',reviewed:!!f.reviewed,_dirty:false}}return{...f,ai:s.ai||f.ai,teacher:tdraft.teacher,note:tdraft.note,reviewed:tdraft.reviewed}}
+function rubricTable(r,ex,kind){const s=eptRubric(r,ex,kind),sc=ex.scale||'cefr',R=EPT_RUB[sc],vals=Array.from({length:R.max*(sc==='ielts'?2:1)+1},(_,i)=>sc==='ielts'?i/2:i);
+ return`<table><thead><tr><th>Criterion</th><th>AI</th><th>Your score</th><th>Final</th></tr></thead><tbody>${s.crit.map(c=>`<tr><td><b>${esc(c.name)}</b><br><span class="meta">${esc(c.desc)}</span></td><td>${c.ai??'–'}</td>
+ <td><select data-k="${kind}" data-c="${c.k}" aria-label="${esc(c.name)}" style="width:auto"><option value="">use AI</option>${vals.map(v=>`<option value="${v}" ${c.teacher===v?'selected':''}>${v}</option>`).join('')}</select></td><td><b>${c.final??'–'}</b></td></tr>`).join('')}
+ <tr><td colspan="3" style="text-align:right"><b>${SKN[kind]} result</b></td><td>${s.avg??'–'} ${LV(s.label,s.pct!=null?s.pct+'%':'')}</td></tr></tbody></table><p class="meta">${esc(R.scaleTxt)}</p>`}
+function aiBox(a,kind){if(!a)return`<p class="meta">Not graded by AI yet.</p>`;
+ return`<div class="fb"><p style="margin:0 0 6px">${esc(a.summary)}</p>${a.strengths?.length?`<b>Strengths</b><ul>${a.strengths.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${a.weaknesses?.length?`<b>Weaknesses</b><ul>${a.weaknesses.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+ ${a.errors?.length?`<b>Typical errors</b><ul>${a.errors.map(e=>`<li><s>${esc(e.original)}</s> → ${esc(e.correction)}</li>`).join('')}</ul>`:''}${a.pronunciation_note?`<p style="margin:6px 0"><b>Pronunciation:</b> ${esc(a.pronunciation_note)}</p>`:''}
+ ${a.feedback_ar?`<p class="ar" style="margin:6px 0 0">${esc(a.feedback_ar)}</p>`:''}<p class="meta" style="margin:6px 0 0">${esc(a.by||'AI')}${a.evidence?' · '+esc(a.evidence):''} · ${fmtDate(a.at)}</p></div>`}
+function items(r,ex,sk){const ans=r.answers||{};return(ex.sections?.[sk]||[]).flatMap(it=>it.qs||[]).map(q=>{const a=ans[q.id],ok=a===q.a;return`<div style="font-size:14px;margin:3px 0"><span class="${ok?'ok':'bad'}">${ok?'✓':'✗'}</span> (${q.t}) ${rich(q.q)} — <i>${a===undefined?'no answer':rich(q.o[a])}</i>${ok?'':` <span class="meta">[key: ${rich(q.o[q.a])}]</span>`}</div>`}).join('')}
+function renderDetail(force){const el=$('#det');const r=cur();if(!el)return;if(!r){el.innerHTML='';return}
+ if(!force&&typing()&&el.dataset.id===r.id)return;el.dataset.id=r.id;
+ const ex=examOf(r);if(!ex){el.innerHTML=`<div class="det"><p class="bad">The exam “${esc(r.examId)}” no longer exists, so this result cannot be scored.</p></div>`;return}
+ const f=eptFinal(r,ex),c=f.skills,sc=ex.scale||'cefr',fo=r.teacher.final||{},vio=r.violations||[];
+ el.innerHTML=`<div class="det">
+ <div class="row sp"><div><h2 style="margin:0">${esc(r.student?.name||r.code)} <span class="ar" style="font-size:20px">${esc(r.student?.nameAr||'')}</span></h2>
+ <p class="meta" style="margin:4px 0 0">${esc(ex.title)} · code ${esc(r.code)} · ${fmtDate(r.startedAt)} → ${fmtDate(r.finishedAt)}${r.endReason&&r.endReason!=='finished'?' · ended: '+esc(r.endReason):''}</p></div>
+ <div class="row noprint"><button class="ghost sm" id="print">Print report</button><label class="row meta"><input type="checkbox" id="rev" ${r.reviewed?'checked':''}> Reviewed</label><button class="red sm" id="saveT" ${tdirty()?'':'disabled'}>Save my grades</button></div></div>
+ <div class="finalbox" style="margin-top:16px"><div><div class="meta">Final grade</div><div class="big">${f.pct!=null?f.pct+'%':'—'}</div></div>
+  <div><div class="row">${LV(f.label)}${f.pass===true?'<span class="lv pass">PASS</span>':f.pass===false?'<span class="lv fail">FAIL</span>':''}${f.overridden?'<span class="meta">set by teacher</span>':''}</div>
+  <p class="meta" style="margin:6px 0 0">${f.complete?`Weighted average of ${Object.keys(c).length} skills${ex.passMark&&sc!=='ielts'&&ex.kind!=='placement'?` · pass mark ${ex.passMark}%`:''}.`:'Waiting for writing/speaking grades.'}${f.overridden&&f.auto?` Calculated: ${f.auto.pct}% (${esc(f.auto.label)}).`:''}</p></div></div>
+ <div class="grid4" style="margin-top:14px">${SK.filter(k=>c[k]).map(k=>`<div class="sk"><b>${SKN[k]}</b><div class="v">${c[k].pct!=null?c[k].pct+'%':'—'}</div>${LV(c[k].label,c[k].src==='auto'?c[k].sub+' correct':c[k].src==='ai'?'AI':c[k].src==='teacher'?'teacher':'')}</div>`).join('')}</div>
+ ${vio.length||r.terminated?`<div class="panel" style="border-left:4px solid var(--red)"><b class="bad">Integrity log${r.terminated?' — exam ended by the system':''}</b><ul style="margin:6px 0">${vio.map(v=>`<li>${esc(fmtDate(v.at))} — ${esc(v.type)}${v.section?' (during '+esc(v.section)+')':''}</li>`).join('')}</ul><p class="meta">Blocked copy/paste/shortcut attempts: ${r.blockedActions||0}</p></div>`:''}
+ <div class="grid2" style="margin-top:18px">${['reading','listening'].filter(k=>c[k]).map(k=>{const a=c[k].detail;return`<div><h3>${SKN[k]} ${LV(c[k].label)} <span class="meta">${a.correct}/${a.total} (${a.percent}%)</span></h3><div class="tiers">${TIERS.filter(t=>a.byTier?.[t]?.[1]).map(t=>`<span>${t} ${a.byTier[t][0]}/${a.byTier[t][1]}</span>`).join('')}</div><details><summary>Item by item</summary>${items(r,ex,k)}</details></div>`}).join('')}</div>
+ ${c.writing?`<h3 style="margin-top:28px">Writing ${LV(c.writing.label,c.writing.pct!=null?c.writing.pct+'%':'')}</h3><div class="grid2"><div>${(ex.sections.writing||[]).map(w=>`<p style="margin:10px 0 4px"><b>${rich(w.title)}</b> <span class="meta">${wordsOf(r.writing?.[w.id]).length} words${w.min?` (asked ${w.min}${w.max?'–'+w.max:'+'})`:''}</span></p><div class="tx">${esc(r.writing?.[w.id])||'<i>No answer</i>'}</div>`).join('')}</div>
+ <div>${aiBox(r.ai?.writing)}<div class="row noprint" style="margin:10px 0"><button class="ghost sm" data-g="writing" ${SET.hasKey?'':'disabled'}>${r.ai?.writing?'Re-grade with AI':'Grade with AI'}</button></div>${rubricTable(r,ex,'writing')}</div></div>`:''}
+ ${c.speaking?`<h3 style="margin-top:28px">Speaking ${LV(c.speaking.label,c.speaking.pct!=null?c.speaking.pct+'%':'')}</h3><div class="grid2"><div>${(ex.sections.speaking||[]).map((q,i)=>{const a=r.speaking?.[q.id];return`<p style="margin:10px 0 4px"><b>${rich(q.title)}</b> <span class="meta">${rich(q.prompt)}</span></p>${a?`${a.driveId?`<div class="noprint" id="au_${i}"><button class="ghost sm" data-au="${esc(a.driveId)}" data-i="${i}">▶ Load recording</button></div>`:'<p class="bad meta">No recording stored</p>'}<p class="meta" style="margin:4px 0">${a.seconds}s of ${q.time}s · browser transcript:</p><div class="tx">${esc(a.transcript)||'<i>No transcript</i>'}</div>${r.ai?.speaking?.transcripts?.['q'+(i+1)]?`<details><summary>AI transcript</summary><div class="tx">${esc(r.ai.speaking.transcripts['q'+(i+1)])}</div></details>`:''}`:'<p class="bad">No recording</p>'}`}).join('')}</div>
+ <div>${aiBox(r.ai?.speaking)}<div class="row noprint" style="margin:10px 0"><button class="ghost sm" data-g="speaking" ${SET.hasKey?'':'disabled'}>${r.ai?.speaking?'Re-grade with AI':'Grade with AI'}</button></div>${rubricTable(r,ex,'speaking')}</div></div>`:''}
+ <div class="panel noprint" style="margin-top:28px"><h3>Change the final grade (optional)</h3><p class="meta">Leave empty to use the calculated grade. Use this only when you have a reason, and write it in the notes.</p>
+  <div class="fg"><div><label>Final grade %</label><input type="number" min="0" max="100" id="foP" value="${esc(fo.pct??'')}"></div><div><label>Level / band</label><input type="text" id="foL" value="${esc(fo.label??'')}" placeholder="${esc(f.auto?.label||f.label||'')}"></div></div></div>
+ <h3>Teacher notes</h3><textarea id="note" placeholder="Notes for this student (printed on the report)">${esc(r.note)}</textarea>
+ <div class="row sp noprint" style="margin-top:16px"><span class="meta">Your scores replace the AI’s for that criterion. Press “Save my grades” to keep them.</span><span id="delbox"><button class="ghost sm" id="del">Delete this result</button></span></div></div>`;
+ const mark=()=>{tdraft._dirty=true;const b=$('#saveT');if(b)b.disabled=false};
+ el.querySelectorAll('select[data-k]').forEach(s=>s.onchange=()=>{const t=tdraft.teacher;t[s.dataset.k]=t[s.dataset.k]||{};if(s.value==='')delete t[s.dataset.k][s.dataset.c];else t[s.dataset.k][s.dataset.c]=Number(s.value);mark();renderDetail(true)});
+ $('#rev').onchange=e=>{tdraft.reviewed=e.target.checked;mark()};
+ $('#note').oninput=e=>{tdraft.note=e.target.value;mark()};
+ const fov=()=>{const p=$('#foP').value,l=$('#foL').value.trim();if(p==='')delete tdraft.teacher.final;else tdraft.teacher.final={pct:Math.max(0,Math.min(100,Number(p))),label:l};mark()};
+ $('#foP').onchange=()=>{fov();renderDetail(true)};$('#foL').onchange=()=>{fov();renderDetail(true)};
+ $('#saveT').onclick=saveTeacher;$('#print').onclick=()=>window.print();
+ el.querySelectorAll('[data-g]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent='AI is grading…';try{const j=await api('grade',{id:r.id,skill:b.dataset.g});upd(j.result);if(!j.ok)status('AI: '+j.error)}catch(e){status(e.message)}renderDetail(true)});
+ el.querySelectorAll('[data-au]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent='Loading…';try{const j=await api('audio',{fileId:b.dataset.au});if(!j.ok)throw new Error(j.error);const blob=new Blob([Uint8Array.from(atob(j.data),c=>c.charCodeAt(0))],{type:j.mime});document.getElementById('au_'+b.dataset.i).innerHTML=`<audio controls src="${URL.createObjectURL(blob)}" style="width:100%"></audio>`;document.querySelector('#au_'+b.dataset.i+' audio').play().catch(()=>{})}catch(e){b.textContent='Could not load: '+e.message}});
+ $('#del').onclick=()=>{$('#delbox').innerHTML=`<span class="meta">Delete this result and its recordings?</span> <button class="red sm" id="yes">Delete</button> <button class="ghost sm" id="no">Cancel</button>`;$('#no').onclick=()=>renderDetail(true);
+  $('#yes').onclick=async()=>{try{await api('deleteResult',{id:r.id});RES=RES.filter(x=>x.id!==r.id);selRes=null;renderResults()}catch(e){status(e.message)}}}}
+function upd(slim){if(!slim)return;const i=RES.findIndex(x=>x.id===slim.id);if(i>=0)RES[i]={...RES[i],...slim};if(FULL[slim.id]){FULL[slim.id].ai=slim.ai;FULL[slim.id].final=slim.final}}
+async function saveTeacher(){const b=$('#saveT');b.disabled=true;b.textContent='Saving…';
+ try{const j=await api('saveTeacher',{id:selRes,teacher:tdraft.teacher,note:tdraft.note,reviewed:tdraft.reviewed});if(!j.ok)throw new Error(j.error);upd(j.result);const i=RES.findIndex(x=>x.id===selRes);RES[i]={...RES[i],teacher:clone(tdraft.teacher),note:tdraft.note,reviewed:tdraft.reviewed};
+  FULL[selRes].teacher=clone(tdraft.teacher);FULL[selRes].note=tdraft.note;FULL[selRes].reviewed=tdraft.reviewed;tdraft._dirty=false;status('Saved');renderResults()}
+ catch(e){status('Save failed: '+e.message);b.disabled=false;b.textContent='Save my grades'}}
+function csv(){const h=['Name','Arabic name','Code','Exam','Reading %','Reading level','Listening %','Listening level','Writing %','Writing level','Speaking %','Speaking level','Final grade %','Final level','Pass','Times left exam','Ended by system','Reviewed','Date','Notes'];
+ const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+ const rows=RES.filter(r=>!examFilter||(r.examId||'placement')===examFilter).map(r=>{const f=finOf(r),c=f.skills;return[r.student?.name,r.student?.nameAr,r.code,examOf(r)?.title||r.examTitle,...SK.flatMap(k=>c[k]?[c[k].pct,c[k].label]:['','']),f.pct,f.label,f.pass===true?'yes':f.pass===false?'no':'',r.violations,r.terminated?'yes':'',r.reviewed?'yes':'',fmtDate(r.finishedAt||r.receivedAt),r.note].map(q).join(',')});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+[h.map(q).join(','),...rows].join('\n')],{type:'text/csv'}));a.download='EPT_results.csv';document.body.appendChild(a);a.click();a.remove()}
+
+/* ======================= EXAMS ======================= */
+const BUILTIN=['placement','beginner','intermediate','advanced','ielts'];
+const qCount=e=>['reading','listening'].reduce((p,k)=>p+(e.sections?.[k]||[]).reduce((a,i)=>a+(i.qs||[]).length,0),0);
+const assigned=id=>Object.values(STUDENTS).filter(s=>s.examId===id).length;
+function timingTxt(e){const T=e.timing||{};return T.mode==='total'?`${T.total} min total`:SK.filter(k=>(e.sections?.[k]||[]).length&&k!=='speaking').map(k=>`${SKN[k][0]} ${T.sections?.[k]||'∞'}`).join(' · ')+' min'}
+function renderExams(){const L=Object.values(EXAMS).sort((a,b)=>(b.builtIn?1:0)-(a.builtIn?1:0)||String(a.title).localeCompare(b.title));const miss=BUILTIN.filter(id=>!EXAMS[id]);
+ $('#view').innerHTML=`<div class="row sp" style="margin-top:22px"><div><h2 style="margin:0">Exams</h2><p class="meta" style="margin:4px 0 0">Edit any exam, duplicate one to make your own version, or start a new exam with your own questions. Changes reach students immediately.</p></div><button class="red" id="new">New exam</button></div>
+ ${miss.length?`<div class="panel row sp"><span>${L.length?'Some ready-made exams are missing. You can restore them.':'Start with the ready-made exams: placement, beginner, intermediate, advanced and IELTS-style practice.'}</span><button class="red" id="addBuilt">${L.length?'Restore ready-made exams':'Add the ready-made exams'}</button></div>`:''}
+ <div class="cards" style="margin-top:16px">${L.map(e=>`<div class="card ${e.scale==='ielts'?'ielts':''}"><b style="font-family:'Source Serif 4',serif;font-size:19px">${esc(e.title)}</b>${e.titleAr?`<span class="ar meta">${esc(e.titleAr)}</span>`:''}
+ <span class="meta">${esc(e.level||'')} · ${e.scale==='ielts'?'IELTS bands':'CEFR'}${e.passMark&&e.kind!=='placement'&&e.scale!=='ielts'?' · pass '+e.passMark+'%':''}</span>
+ <span class="meta">${SK.filter(k=>(e.sections?.[k]||[]).length).map(k=>SKN[k]).join(' · ')||'No parts yet'}</span><span class="meta">${qCount(e)} questions · ${timingTxt(e)}</span>
+ <span class="meta">${(e.security?.maxViolations>0)?`Auto-submit after ${e.security.maxViolations} warnings`:'Leaving recorded only'}${e.security?.requireSEB?' · Safe Exam Browser':''}</span><span class="meta">${assigned(e.id)} student${assigned(e.id)===1?'':'s'} assigned</span>
+ <div class="row" style="margin-top:auto;padding-top:8px"><button class="sm" data-ed="${esc(e.id)}">Edit</button><button class="ghost sm" data-dup="${esc(e.id)}">Duplicate</button><button class="ghost sm" data-del="${esc(e.id)}">Delete</button></div></div>`).join('')}</div>`;
+ if($('#addBuilt'))$('#addBuilt').onclick=async()=>{const b=$('#addBuilt');b.disabled=true;b.textContent='Adding…';try{const bank=await(await fetch('exams.json',{cache:'no-store'})).json();for(const e of bank)if(!EXAMS[e.id]){const j=await api('saveExam',{exam:e});if(!j.ok)throw new Error(j.error)}await load()}catch(e){b.textContent='Failed: '+e.message;b.disabled=false}};
+ $('#new').onclick=()=>openEditor({id:'x'+rid(5).toLowerCase(),title:'New exam',titleAr:'',kind:'level',level:'',scale:'cefr',passMark:60,showResult:false,description:'',timing:{mode:'section',total:60,sections:{reading:20,listening:15,writing:30,speaking:0}},weights:{reading:25,listening:25,writing:25,speaking:25},security:{fullscreen:true,maxViolations:3,blockCopy:true,requireSEB:false,sebUA:''},sections:{reading:[],listening:[],writing:[],speaking:[]}},true);
+ $$('[data-ed]').forEach(b=>b.onclick=()=>openEditor(clone(EXAMS[b.dataset.ed])));
+ $$('[data-dup]').forEach(b=>b.onclick=()=>{const e=clone(EXAMS[b.dataset.dup]);e.id='x'+rid(5).toLowerCase();e.title+=' (copy)';e.builtIn=false;openEditor(e,true)});
+ $$('[data-del]').forEach(b=>b.onclick=()=>{const id=b.dataset.del,n=assigned(id),used=RES.filter(r=>r.examId===id).length;const p=b.parentElement;p.innerHTML=`<span class="meta">${n?`${n} student(s) use it. `:''}${used?`${used} result(s) need it to be scored. `:''}Delete for good?</span><button class="red sm" id="y">Delete</button><button class="ghost sm" id="c">Cancel</button>`;
+  p.querySelector('#c').onclick=renderExams;p.querySelector('#y').onclick=async()=>{try{await api('deleteExam',{id});await load()}catch(e){status(e.message)}}})}
+
+function openEditor(e,isNew){editId=e.id;draft=e;dirty=!!isNew;draft.sections=draft.sections||{};['reading','listening','writing','speaking'].forEach(k=>draft.sections[k]=draft.sections[k]||[]);draft.weights=draft.weights||{reading:25,listening:25,writing:25,speaking:25};draft.timing=draft.timing||{mode:'section',sections:{}};draft.timing.sections=draft.timing.sections||{};draft.security=draft.security||{};renderEditor()}
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+function setP(o,p,v){const ks=p.split('.');let a=o;for(let i=0;i<ks.length-1;i++){a[ks[i]]=a[ks[i]]??(/^\d+$/.test(ks[i+1])?[]:{});a=a[ks[i]]}a[ks[ks.length-1]]=v}
+const inp=(p,label,type='text',extra='')=>{const v=getP(draft,p);return`<div><label>${label}</label>${type==='textarea'?`<textarea data-p="${p}" ${extra}>${esc(v)}</textarea>`:type==='check'?`<div><input type="checkbox" data-p="${p}" data-t="bool" ${v?'checked':''}></div>`:`<input type="${type}" data-p="${p}" ${type==='number'?'data-t="num"':''} value="${esc(v??'')}" ${extra}>`}</div>`};
+const usedIds=()=>new Set(['reading','listening'].flatMap(k=>draft.sections[k].flatMap(i=>(i.qs||[]).map(q=>q.id))).concat(['writing','speaking'].flatMap(k=>draft.sections[k].map(i=>i.id))));
+const newId=p=>{const u=usedIds();let id;do{id=p+rid(4).toLowerCase()}while(u.has(id));return id};
+function qEditor(sk,i,j,q){const b=`sections.${sk}.${i}.qs.${j}`;
+ return`<div class="qed"><div class="row sp"><b>Question ${j+1}</b><div class="row"><label class="meta">Level <select data-p="${b}.t" style="width:auto">${TIERS.map(t=>`<option ${q.t===t?'selected':''}>${t}</option>`).join('')}</select></label><button class="link" data-rmq="${sk}.${i}.${j}">Remove</button></div></div>
+ <input type="text" data-p="${b}.q" value="${esc(q.q)}" placeholder="Question text" style="margin-top:6px">
+ ${q.o.map((o,k)=>`<div class="opts"><input type="radio" name="ans_${sk}_${i}_${j}" data-ans="${b}" value="${k}" ${q.a===k?'checked':''} aria-label="Correct answer ${k+1}" title="Correct answer"><input type="text" data-p="${b}.o.${k}" value="${esc(o)}" placeholder="Option ${k+1}"><button class="link" data-rmo="${b}.${k}" ${q.o.length<=2?'disabled':''} aria-label="Remove option">✕</button></div>`).join('')}
+ <div class="row" style="margin-top:6px"><button class="link" data-addo="${b}">+ Add option</button><button class="link" data-tfng="${b}">Make it True / False / Not given</button><span class="meta">Tick the circle next to the correct answer.</span></div></div>`}
+function renderEditor(){const e=draft,T=e.timing;
+ $('#view').innerHTML=`<div class="row sp" style="margin-top:22px;position:sticky;top:0;background:var(--bg);z-index:3;padding:10px 0;border-bottom:1px solid var(--line)"><div><button class="link" id="back">← All exams</button><h2 style="margin:4px 0 0">${esc(e.title||'Untitled exam')}</h2></div>
+ <div class="row"><span id="dt" class="${dirty?'dirty':'meta'}">${dirty?'Unsaved changes':'Saved'}</span><button class="red" id="save">Save exam</button></div></div>
+ <div class="panel"><h3>General</h3><div class="fg">${inp('title','Title')}${inp('titleAr','Arabic title','text','dir="rtl"')}${inp('level','Level shown (e.g. B1–B2)')}
+  <div><label>Type</label><select data-p="kind"><option value="placement" ${e.kind==='placement'?'selected':''}>Placement (gives a CEFR level)</option><option value="level" ${e.kind==='level'||e.kind==='custom'?'selected':''}>Level / achievement test (grade %, pass/fail)</option><option value="ielts" ${e.kind==='ielts'?'selected':''}>IELTS-style (bands)</option></select></div>
+  <div><label>Scoring scale</label><select data-p="scale"><option value="cefr" ${e.scale!=='ielts'?'selected':''}>CEFR levels (A1–C1)</option><option value="ielts" ${e.scale==='ielts'?'selected':''}>IELTS bands (0–9)</option></select></div>
+  ${inp('passMark','Pass mark %','number')}${inp('showResult','Show reading/listening score to the student at the end','check')}</div>
+  <div style="margin-top:12px">${inp('description','Description shown to students','textarea','style="min-height:60px"')}</div></div>
+ <div class="panel"><h3>Weight of each skill in the final grade</h3><div class="fg">${SK.map(k=>inp(`weights.${k}`,`${SKN[k]} weight`,'number')).join('')}</div><p class="meta">Only parts that exist in the exam count. Equal weights give a simple average.</p></div>
+ <div class="panel"><h3>Time</h3><div class="row"><label class="row"><input type="radio" name="tm" value="section" ${T.mode!=='total'?'checked':''}> A time for each part</label><label class="row"><input type="radio" name="tm" value="total" ${T.mode==='total'?'checked':''}> One total time for the whole exam</label></div>
+  <div class="fg" style="margin-top:10px">${T.mode==='total'?inp('timing.total','Total minutes','number'):['reading','listening','writing'].map(k=>inp(`timing.sections.${k}`,`${SKN[k]} minutes (0 = no limit)`,'number')).join('')}</div>
+  <p class="meta">Speaking is timed question by question (preparation + answer time below)${T.mode==='total'?', and also counts towards the total time':''}.</p></div>
+ <div class="panel"><h3>Exam security</h3><div class="fg">${inp('security.fullscreen','Force full screen','check')}${inp('security.maxViolations','Auto-submit after this many warnings (0 = only record)','number')}${inp('security.blockCopy','Block copy, paste, right-click and shortcuts','check')}${inp('security.requireSEB','Require Safe Exam Browser (real lockdown)','check')}${e.security.requireSEB?inp('security.sebUA','Optional: custom user-agent text set in SEB'):''}</div>
+  <p class="meta">A normal browser cannot stop Alt+Tab or the Windows key; the page detects it, records it and warns. Safe Exam Browser blocks them on the computer itself.</p></div>
+ ${secEd('reading')}${secEd('listening')}${secEd('writing')}${secEd('speaking')}
+ <div class="row" style="margin:20px 0 60px"><button class="red" id="save2">Save exam</button></div>`;
+ bindEditor()}
+function secEd(sk){const L=draft.sections[sk];const add={reading:'Add a text with questions',listening:'Add a recording with questions',writing:'Add a writing task',speaking:'Add a speaking question'}[sk];
+ return`<div class="panel"><div class="row sp"><h3 style="margin:0">${SKN[sk]} <span class="meta">${L.length?'':'— empty, this part will be skipped'}</span></h3><button class="ghost sm" data-add="${sk}">+ ${add}</button></div>
+ ${L.map((it,i)=>{const b=`sections.${sk}.${i}`;
+  if(sk==='reading')return`<div class="item"><div class="row sp"><b>Text ${i+1}</b><button class="link" data-rmi="${sk}.${i}">Remove text</button></div>${inp(b+'.title','Title')}
+   <div style="margin-top:8px"><label>Text (leave empty for stand-alone grammar/vocabulary questions). Separate paragraphs with an empty line. You may use &lt;b&gt; and &lt;i&gt;.</label><textarea data-p="${b}.text" data-t="paras" style="min-height:140px">${esc((it.text||[]).join('\n\n'))}</textarea></div>
+   ${(it.qs||[]).map((q,j)=>qEditor(sk,i,j,q)).join('')}<button class="ghost sm" data-addq="${sk}.${i}">+ Add question</button></div>`;
+  if(sk==='listening')return`<div class="item"><div class="row sp"><b>Recording ${i+1}</b><button class="link" data-rmi="${sk}.${i}">Remove recording</button></div><div class="fg">${inp(b+'.title','Title')}${inp(b+'.plays','Times it can be played','number')}</div>
+   <div style="margin-top:8px"><label>Script — the computer reads it aloud. One line per turn. Start a line with “A:” or “B:” for two different voices.</label><textarea data-p="${b}.lines" data-t="script" style="min-height:140px">${esc((it.lines||[]).map(l=>(l.v===1?'B: ':'A: ')+l.s).join('\n'))}</textarea></div>
+   ${(it.qs||[]).map((q,j)=>qEditor(sk,i,j,q)).join('')}<button class="ghost sm" data-addq="${sk}.${i}">+ Add question</button></div>`;
+  if(sk==='writing')return`<div class="item"><div class="row sp"><b>Task ${i+1}</b><button class="link" data-rmi="${sk}.${i}">Remove task</button></div><div class="fg">${inp(b+'.title','Title')}${inp(b+'.level','Target level')}${inp(b+'.min','Minimum words','number')}${inp(b+'.max','Maximum words','number')}</div>
+   <div style="margin-top:8px">${inp(b+'.prompt','Task instructions','textarea')}</div>${it.table?`<p class="meta">This task includes a data table (${it.table.rows.length} rows). <button class="link" data-rmt="${b}">Remove table</button></p>`:''}</div>`;
+  return`<div class="item"><div class="row sp"><b>Question ${i+1}</b><button class="link" data-rmi="${sk}.${i}">Remove question</button></div><div class="fg">${inp(b+'.title','Title')}${inp(b+'.prep','Preparation seconds','number')}${inp(b+'.time','Answer seconds','number')}</div><div style="margin-top:8px">${inp(b+'.prompt','Question','textarea')}</div></div>`}).join('')}</div>`}
+function markDirty(){dirty=true;const d=$('#dt');if(d){d.className='dirty';d.textContent='Unsaved changes'}}
+function bindEditor(){const v=$('#view');
+ v.querySelectorAll('[data-p]').forEach(el=>{const ev=el.tagName==='SELECT'||el.type==='checkbox'?'change':'input';el.addEventListener(ev,()=>{const t=el.dataset.t;let val=el.type==='checkbox'?el.checked:el.value;
+  if(t==='num')val=val===''?0:Number(val);if(t==='paras')val=String(val).split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
+  if(t==='script')val=String(val).split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const m=s.match(/^([AB])\s*:\s*(.*)$/i);return m?{v:m[1].toUpperCase()==='B'?1:0,s:m[2]}:{v:0,s}});
+  setP(draft,el.dataset.p,val);markDirty();if(el.dataset.p==='security.requireSEB')renderEditor()})});
+ v.querySelectorAll('input[name=tm]').forEach(r=>r.onchange=()=>{draft.timing.mode=r.value;markDirty();renderEditor()});
+ v.querySelectorAll('[data-ans]').forEach(r=>r.onchange=()=>{setP(draft,r.dataset.ans+'.a',+r.value);markDirty()});
+ const act=(sel,fn)=>v.querySelectorAll(sel).forEach(b=>b.onclick=()=>{fn(b);markDirty();renderEditor()});
+ act('[data-add]',b=>{const sk=b.dataset.add,L=draft.sections[sk];
+  if(sk==='reading')L.push({id:newId('rp'),title:`Text ${L.length+1}`,text:[],qs:[{id:newId('q'),t:'B1',q:'',o:['','','',''],a:0}]});
+  if(sk==='listening')L.push({id:newId('lp'),title:`Recording ${L.length+1}`,plays:2,lines:[],qs:[{id:newId('q'),t:'B1',q:'',o:['','','',''],a:0}]});
+  if(sk==='writing')L.push({id:newId('w'),title:`Task ${L.length+1}`,level:'',min:100,max:150,prompt:''});
+  if(sk==='speaking')L.push({id:newId('s'),title:`Question ${L.length+1}`,prep:30,time:60,prompt:''})});
+ act('[data-rmi]',b=>{const[sk,i]=b.dataset.rmi.split('.');draft.sections[sk].splice(+i,1)});
+ act('[data-addq]',b=>{const[sk,i]=b.dataset.addq.split('.');draft.sections[sk][+i].qs.push({id:newId('q'),t:'B1',q:'',o:['','','',''],a:0})});
+ act('[data-rmq]',b=>{const[sk,i,j]=b.dataset.rmq.split('.');draft.sections[sk][+i].qs.splice(+j,1)});
+ act('[data-addo]',b=>getP(draft,b.dataset.addo).o.push(''));
+ act('[data-rmo]',b=>{const p=b.dataset.rmo.split('.'),k=+p.pop(),q=getP(draft,p.join('.'));q.o.splice(k,1);if(q.a>=q.o.length)q.a=0;else if(q.a>k)q.a--});
+ act('[data-tfng]',b=>{const q=getP(draft,b.dataset.tfng);q.o=['TRUE','FALSE','NOT GIVEN'];if(q.a>2)q.a=0});
+ act('[data-rmt]',b=>{delete getP(draft,b.dataset.rmt).table});
+ $('#back').onclick=()=>{if(dirty&&!$('#back').dataset.w){$('#back').dataset.w=1;$('#back').textContent='Unsaved changes — click again to discard';return}editId=null;draft=null;dirty=false;renderExams()};
+ $('#save').onclick=$('#save2').onclick=saveExam}
+async function saveExam(){const e=draft,probs=[];
+ ['reading','listening'].forEach(sk=>e.sections[sk].forEach((it,i)=>(it.qs||[]).forEach((q,j)=>{if(!String(q.q).trim())probs.push(`${SKN[sk]} ${i+1}, question ${j+1} has no text`);if(q.o.some(o=>!String(o).trim()))probs.push(`${SKN[sk]} ${i+1}, question ${j+1} has an empty option`)})));
+ e.sections.listening.forEach((it,i)=>{if(!(it.lines||[]).length)probs.push(`Listening ${i+1} has no script`)});
+ [...e.sections.writing,...e.sections.speaking].forEach(it=>{if(!String(it.prompt).trim())probs.push(`“${it.title}” has no instructions`)});
+ if(!SK.some(k=>e.sections[k].length))probs.push('The exam has no parts');
+ if(probs.length){$('#dt').className='dirty';$('#dt').textContent='Not saved: '+probs.slice(0,3).join('; ')+(probs.length>3?` (+${probs.length-3} more)`:'');return}
+ $('#dt').textContent='Saving…';try{const j=await api('saveExam',{exam:clone(e)});if(!j.ok)throw new Error(j.error);EXAMS[e.id]=clone(e);dirty=false;$('#dt').className='meta';$('#dt').textContent='Saved — students see it now';$('#nE').textContent=Object.keys(EXAMS).length}catch(err){$('#dt').textContent='Save failed: '+err.message}}
+
+/* ======================= STUDENTS ======================= */
+const examOpts=sel=>`<option value="">— no exam —</option>`+Object.values(EXAMS).map(e=>`<option value="${esc(e.id)}" ${sel===e.id?'selected':''}>${esc(e.title)}</option>`).join('');
+const toLocal=s=>{if(!s)return'';const d=new Date(s),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`};
+async function saveStudents(list){const j=await api('saveStudents',{students:list});if(!j.ok)throw new Error(j.error);list.forEach(s=>STUDENTS[s.code]={...STUDENTS[s.code],...s});$('#nS').textContent=Object.keys(STUDENTS).length}
+function renderStudents(){const L=Object.values(STUDENTS).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+ $('#view').innerHTML=`<div style="margin-top:22px"><h2 style="margin:0">Students</h2><p class="meta" style="margin:4px 0 0">Each student gets a personal code. The code decides which exam they see and when. Changes reach students immediately.</p></div>
+ <div class="grid2"><div class="panel"><h3>Add one student</h3><div class="fg"><div><label>Name</label><input type="text" id="an"></div><div><label>Arabic name</label><input type="text" id="aa" dir="rtl"></div><div><label>Exam</label><select id="ae">${examOpts('')}</select></div></div><div class="row" style="margin-top:10px"><button id="addOne">Add student</button></div></div>
+ <div class="panel"><h3>Add a group</h3><label class="meta" for="bulk">One name per line</label><textarea id="bulk" placeholder="Fatima Ali&#10;Hussein Kareem"></textarea><div class="row" style="margin-top:8px"><select id="be" style="width:auto">${examOpts('')}</select><button id="addMany">Add all</button></div></div></div>
+ <div class="row sp"><div class="row"><label class="meta">Assign to everyone:</label><select id="allEx" style="width:auto">${examOpts('')}</select><button class="ghost sm" id="applyAll">Apply</button></div><button class="ghost sm" id="inv">Copy invitations</button></div>
+ <div id="invBox"></div>
+ <div class="scroll" style="margin-top:12px" id="rosterTbl"><table><thead><tr><th>Name</th><th>Code</th><th>Exam</th><th>Opens</th><th>Closes</th><th>Attempts</th><th>Used</th><th></th></tr></thead><tbody>
+ ${L.length?L.map(s=>`<tr data-c="${esc(s.code)}"><td><input type="text" data-f="name" value="${esc(s.name)}"><input type="text" data-f="nameAr" dir="rtl" value="${esc(s.nameAr||'')}" placeholder="Arabic name" style="margin-top:4px"></td><td><b style="font-family:monospace;font-size:17px">${esc(s.code)}</b></td>
+  <td><select data-f="examId">${examOpts(s.examId)}</select></td><td><input type="datetime-local" data-f="from" value="${toLocal(s.from)}"></td><td><input type="datetime-local" data-f="to" value="${toLocal(s.to)}"></td>
+  <td><input type="number" data-f="attempts" min="1" value="${s.attempts||1}" style="width:70px"></td><td>${USED[s.code]||0}${USED[s.code]?` <button class="link" data-reset="${esc(s.code)}">reset</button>`:''}</td><td><button class="link" data-rm="${esc(s.code)}">Remove</button></td></tr>`).join(''):'<tr><td colspan="8" class="meta">No students yet.</td></tr>'}</tbody></table></div>
+ <p class="meta">Leave “Opens” and “Closes” empty to let the student start any time. “Reset” gives the student their attempts back.</p>`;
+ const mk=(name,nameAr,examId)=>{let code;do{code=rid(6)}while(STUDENTS[code]);return{code,name,nameAr:nameAr||'',examId:examId||'',from:'',to:'',attempts:1,createdAt:new Date().toISOString()}};
+ const run=async(fn)=>{try{await fn();renderStudents()}catch(e){status(e.message)}};
+ $('#addOne').onclick=()=>run(async()=>{const n=$('#an').value.trim();if(!n)return;await saveStudents([mk(n,$('#aa').value.trim(),$('#ae').value)])});
+ $('#addMany').onclick=()=>run(async()=>{const ns=$('#bulk').value.split('\n').map(s=>s.trim()).filter(Boolean);if(ns.length)await saveStudents(ns.map(n=>mk(n,'',$('#be').value)))});
+ $('#applyAll').onclick=()=>run(async()=>{const ex=$('#allEx').value;await saveStudents(L.map(s=>({...s,examId:ex})))});
+ $('#inv').onclick=()=>{const t=L.filter(s=>s.examId).map(s=>`${s.name}${s.nameAr?' — '+s.nameAr:''}\nالامتحان / Exam: ${EXAMS[s.examId]?.title||''}\nالرابط / Link: ${STUDENT_URL}\nالرمز / Code: ${s.code}${s.from?`\nيفتح / Opens: ${fmtDate(s.from)}`:''}${s.to?`\nيغلق / Closes: ${fmtDate(s.to)}`:''}`).join('\n\n');
+  $('#invBox').innerHTML=`<div class="panel"><div class="row sp"><b>Invitations (one per student)</b><button class="sm" id="cp">Copy</button></div><div class="copybox">${esc(t)||'Assign exams first.'}</div></div>`;$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(t);$('#cp').textContent='Copied'}catch(_){$('#cp').textContent='Select the text and copy it'}}};
+ $$('#rosterTbl tr[data-c]').forEach(tr=>{const code=tr.dataset.c;tr.querySelectorAll('[data-f]').forEach(el=>el.onchange=async()=>{const s=STUDENTS[code];if(!s)return;let v=el.value;const f=el.dataset.f;if(f==='attempts')v=Math.max(1,+v||1);if(f==='from'||f==='to')v=v?new Date(v).toISOString():'';try{await saveStudents([{...s,[f]:v}]);status('Saved')}catch(e){status(e.message)}});
+  const rs=tr.querySelector('[data-reset]');if(rs)rs.onclick=async()=>{try{await api('resetAttempts',{code});USED[code]=0;renderStudents()}catch(e){status(e.message)}};
+  tr.querySelector('[data-rm]').onclick=e=>{const td=e.target.parentElement;td.innerHTML=`<button class="red sm">Remove</button> <button class="ghost sm">Keep</button>`;const[y,n]=td.querySelectorAll('button');n.onclick=renderStudents;y.onclick=()=>run(async()=>{await api('deleteStudent',{code});delete STUDENTS[code];$('#nS').textContent=Object.keys(STUDENTS).length})}})}
+
+/* ======================= SETTINGS ======================= */
+function renderSettings(){$('#view').innerHTML=`<div class="grid2" style="margin-top:22px"><div>
+ <h2>Links</h2><div class="panel"><p><b>Student exam page</b><br><a href="${esc(STUDENT_URL)}" target="_blank" rel="noopener">${esc(STUDENT_URL)}</a></p><p style="margin:0"><b>This admin page</b><br>${esc(location.href.split('#')[0])}<br><span class="meta">Keep this link and your password private.</span></p></div>
+ <h2>AI grading (Google Gemini)</h2><div class="panel"><p>${SET.hasKey?'<span class="ok">✓ A Gemini key is saved.</span>':'<span class="bad">No key yet — AI grading is off.</span>'} ${SET.model||SET.autoModel?`<span class="meta">Model: ${esc(SET.model||SET.autoModel)}</span>`:''}</p>
+  <ol class="meta" style="padding-inline-start:18px"><li>Open <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> with your Google account.</li><li>Press “Create API key”, then copy it.</li><li>Paste it below and press Save. The free tier is enough for a class.</li></ol>
+  <label for="gk"><b>Gemini API key</b></label><input type="password" id="gk" placeholder="${SET.hasKey?'•••••••• (saved — paste a new one to replace it)':'Paste the key here'}" autocomplete="off">
+  <details><summary>Advanced: choose the model</summary><input type="text" id="gm" value="${esc(SET.model)}" placeholder="Empty = the newest Flash model is picked automatically"></details>
+  <div class="row" style="margin-top:12px"><button class="red" id="sk">Save</button><button class="ghost" id="tk" ${SET.hasKey?'':'disabled'}>Test AI</button>${SET.hasKey?'<button class="ghost" id="rk">Remove key</button>':''}<span class="meta" id="km"></span></div>
+  <p class="meta">With the free Gemini tier, Google may use the texts and recordings sent for grading to improve its products. Tell your students, or use a paid key to avoid this.</p></div>
+ </div><div>
+ <h2>Admin password</h2><div class="panel">${SET.initialPassword?'<p class="bad"><b>You are using the starting password.</b> Set your own now.</p>':''}
+  <label for="np"><b>New password</b> (at least 8 characters)</label><input type="password" id="np" autocomplete="new-password"><label for="np2" style="display:block;margin-top:8px"><b>Repeat it</b></label><input type="password" id="np2" autocomplete="new-password">
+  <div class="row" style="margin-top:12px"><button id="sp">Change password</button><span class="meta" id="pm"></span></div></div>
+ <h2>How grading works</h2><div class="panel"><ul style="padding-inline-start:18px;margin:0">
+  <li><b>Reading & listening</b> are marked automatically against the answer key.</li>
+  <li><b>Writing</b> is graded by Gemini on four examiner criteria, with feedback and corrected errors.</li>
+  <li><b>Speaking</b>: Gemini listens to the recordings themselves (not only the transcript) and scores five criteria, including pronunciation.</li>
+  <li>New submissions are graded automatically within about 10 minutes. You can re-grade any skill, change any criterion, or set the final grade yourself.</li>
+  <li><b>Final grade</b> = weighted average of the skills (weights are set per exam), with level and pass/fail.</li></ul></div>
+ </div></div>`;
+ $('#sk').onclick=async()=>{const k=$('#gk').value.trim(),m=$('#gm').value.trim();$('#km').textContent='Saving…';try{const j=await api('settings',{...(k?{geminiKey:k}:{}),model:m});if(!j.ok)throw new Error(j.error);$('#gk').value='';await load(true);renderSettings();$('#km').textContent='Saved'}catch(e){$('#km').textContent=e.message}};
+ if($('#tk'))$('#tk').onclick=async()=>{$('#km').textContent='Testing…';try{const j=await api('testAI');$('#km').textContent=j.ok?`✓ Works — model ${j.model}`:'Failed: '+j.error}catch(e){$('#km').textContent=e.message}};
+ if($('#rk'))$('#rk').onclick=async()=>{try{await api('settings',{geminiKey:''});await load(true);renderSettings()}catch(e){$('#km').textContent=e.message}};
+ $('#sp').onclick=async()=>{const a=$('#np').value,b=$('#np2').value;if(a.length<8){$('#pm').textContent='At least 8 characters.';return}if(a!==b){$('#pm').textContent='The two passwords differ.';return}
+  try{const j=await api('settings',{newPassword:a});if(!j.ok)throw new Error(j.error);$('#pm').textContent='Changed. Sign in with the new password.';setTimeout(logout,1500)}catch(e){$('#pm').textContent=e.message}}}
+
+if(!/^https:\/\/script\.google\.com\//.test(SERVER_URL)){$('#login').hidden=false;$('#lerr').textContent='Server link not set in this file.';}
+else if(TOKEN)start();else showLogin();
+}
+</script>
+</body>
+</html>

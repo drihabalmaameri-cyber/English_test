@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English exams</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#5b6670,#9fb0ba);--red:#e3120b;--slate:light-dark(#2e6f8e,#6fb3d2);--panel:light-dark(#e3ecf0,#182730);--line:light-dark(#cfd9de,#2a3b45);--ok:light-dark(#1d7a46,#5fd08f)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body.lock{-webkit-user-select:none;user-select:none}
+body.lock textarea{-webkit-user-select:text;user-select:text}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(24px,3.4vw,32px)}h3{font-size:20px}
+.ar{font-family:"Noto Naskh Arabic",Tahoma,sans-serif;direction:rtl;text-align:right;color:var(--mute);font-size:16px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+button,input,textarea{font:inherit}
+button{min-height:44px;padding:0 20px;border-radius:6px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}button.red{background:var(--red);border-color:var(--red);color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+input[type=text],textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font-size:16px}
+input.code{font-size:28px;letter-spacing:.25em;text-transform:uppercase;text-align:center;max-width:320px}
+textarea{min-height:220px;line-height:1.6;resize:vertical}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px;flex-wrap:wrap}
+.tab{background:var(--red);color:#fff;font-weight:700;padding:4px 10px;font-size:14px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.steps span{font-size:13px;padding:3px 10px;border-radius:20px;border:1px solid var(--line);color:var(--mute)}
+.steps span.on{background:var(--slate);border-color:var(--slate);color:#fff}.steps span.done{color:var(--ok);border-color:var(--ok)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px}.timer.low{color:var(--red)}
+.timer small{font-weight:500;color:var(--mute);font-size:12px;display:block;text-align:right}
+main{padding:28px 0 80px}
+.panel{background:var(--panel);border-radius:10px;padding:20px;margin:18px 0}
+.passage{background:var(--panel);border-left:4px solid var(--slate);padding:18px 20px;border-radius:0 8px 8px 0;margin:14px 0 18px}
+.passage p{margin:0 0 .8em}.passage p:last-child{margin:0}
+.q{margin:0 0 20px}.q b{display:block;margin-bottom:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;margin:6px 0;cursor:pointer}
+.opt:has(input:checked){border-color:var(--slate);background:color-mix(in srgb,var(--slate) 12%,transparent)}
+.opt input{margin-top:5px;width:18px;height:18px;flex:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.meta{color:var(--mute);font-size:14px}
+.clip{border:1.5px solid var(--line);border-radius:10px;padding:18px;margin:18px 0}
+.play{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;flex:1;min-width:120px}.bar i{display:block;height:100%;width:0;background:var(--red)}
+.big{font-size:40px;font-weight:700;font-variant-numeric:tabular-nums;font-family:"Source Serif 4",serif}
+.rec{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.rules li{margin:6px 0}
+.warn{border-left:4px solid var(--red);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0}
+table.data{border-collapse:collapse;margin:10px 0;font-size:15px}table.data th,table.data td{border:1px solid var(--line);padding:6px 12px;text-align:center}
+table.data caption{caption-side:top;text-align:left;font-size:13px;color:var(--mute);padding-bottom:4px}
+#guard{position:fixed;inset:0;z-index:50;background:color-mix(in srgb,var(--bg) 94%,transparent);display:none;align-items:center;justify-content:center;padding:20px}
+#guard.on{display:flex}
+#guard .box{max-width:520px;background:var(--bg);border:3px solid var(--red);border-radius:12px;padding:26px;text-align:center}
+.chk{display:flex;gap:10px;align-items:flex-start}.chk input{width:20px;height:20px;margin-top:3px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><span class="tab">EPT</span><div class="steps" id="steps"></div><span class="timer" id="timer"></span></div></header>
+<main><div class="wrap" id="app"><p class="meta">Loading…</p></div></main>
+<div id="guard" role="alertdialog" aria-modal="true"><div class="box">
+ <h2 style="color:var(--red)">You left the exam</h2>
+ <p id="gmsg"></p><p class="ar" id="gmsgAr"></p>
+ <button class="red" id="gback">Return to the exam</button>
+</div></div>
+
+<script>
+{
+/* ======================= SETTINGS ======================= */
+const SERVER_URL='https://script.google.com/macros/s/AKfycbyNDu-bb5K_I3cjnhOmCG3SmLwQunvDhqahGHvrrw75qxnD-KDj4vx4DHfK_TxhGgU5/exec';   // the /exec URL of your Google Apps Script web app
+/* ======================================================== */
+
+const app=document.getElementById('app'),$=s=>app.querySelector(s),$$=s=>[...app.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=s=>esc(s).replace(/&lt;(\/?)(b|i|u|br)&gt;/g,'<$1$2>');            // teacher text: allow only b/i/u/br
+const words=t=>(String(t||'').match(/[A-Za-z’'-]+/g)||[]).length;
+const SK=['reading','listening','writing','speaking'],SKN={reading:'Reading',listening:'Listening',writing:'Writing',speaking:'Speaking'};
+const SKA={reading:'القراءة',listening:'الاستماع',writing:'الكتابة',speaking:'المحادثة'};
+const ERR={unknown_code:['This code is not registered. Check it with your teacher.','الرمز غير مسجل. تأكد منه مع الأستاذ.'],no_exam_assigned:['No exam is assigned to this code yet.','لم يُحدَّد لك امتحان بعد.'],not_open_yet:['Your exam is not open yet.','الامتحان لم يُفتح بعد.'],closed:['The time window for your exam has ended.','انتهت فترة الامتحان.'],no_attempts_left:['You have already submitted this exam.','لقد سلّمت هذا الامتحان مسبقاً.'],no_config:['The teacher has not published any exams yet.','لم ينشر الأستاذ أي امتحان بعد.']};
+
+/* ---------- small IndexedDB store for recordings (survives a reload) ---------- */
+const idb=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open('ept2',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+ const tx=async(m,f)=>{const d=await open();return new Promise((res,rej)=>{const t=d.transaction('a',m);const q=f(t.objectStore('a'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})};
+ return{set:(k,v)=>tx('readwrite',s=>s.put(v,k)).catch(()=>{}),get:k=>tx('readonly',s=>s.get(k)).catch(()=>null),del:k=>tx('readwrite',s=>s.delete(k)).catch(()=>{})}})();
+
+/* ---------- state ---------- */
+let EX=null,ST=null,S=null,timerId=null,micStream=null;
+const key=()=>`ept2:${ST.code}:${EX.id}`;
+const save=()=>{try{localStorage.setItem(key(),JSON.stringify(S))}catch(_){}};
+const secs=()=>SK.filter(k=>(EX.sections?.[k]||[]).length);
+
+function steps(cur){const L=secs();document.getElementById('steps').innerHTML=L.map((k,i)=>`<span class="${k===cur?'on':S&&S.secIdx>i?'done':''}">${SKN[k]}</span>`).join('')}
+
+/* ======================= LOGIN ======================= */
+function login(msg){app.innerHTML=`
+<section style="max-width:560px;margin:4vh auto 0">
+ <h1>English exams</h1>
+ <p>Enter the exam code your teacher gave you.</p><p class="ar">أدخل رمز الامتحان الذي أعطاك إياه الأستاذ.</p>
+ <form id="f" class="panel"><label for="code"><b>Exam code</b></label><br><br>
+  <input type="text" id="code" class="code" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+  <div class="row" style="margin-top:16px"><button class="red" id="go">Continue</button><span class="meta" id="err">${msg?esc(msg):''}</span></div>
+ </form>
+ <p class="meta">Use Google Chrome or Microsoft Edge on a laptop or desktop computer, with headphones and a microphone.</p>
+</section>`;
+ if(!/^https:\/\/script\.google\.com\//.test(SERVER_URL)){$('#err').textContent='The exam server is not set up yet. Please tell your teacher.';$('#go').disabled=true}
+ $('#f').onsubmit=async e=>{e.preventDefault();const c=$('#code').value.trim().toUpperCase();if(!c)return;$('#go').disabled=true;$('#err').textContent='Checking…';
+  try{const r=await(await fetch(SERVER_URL+'?action=exam&code='+encodeURIComponent(c))).json();
+   if(!r.ok){const m=ERR[r.error]||[r.error||'Error','حدث خطأ'];$('#err').innerHTML=`${esc(m[0])}<br><span class="ar">${esc(m[1])}</span>`;$('#go').disabled=false;return}
+   EX=r.exam;ST=r.student;
+   let saved=null;try{saved=JSON.parse(localStorage.getItem(key()))}catch(_){}
+   if(saved&&!saved.submitted&&saved.phase==='exam'){S=saved;resume();return}
+   if(saved&&!saved.submitted&&saved.phase==='sending'){S=saved;finish(saved.terminated?'ended by the system after too many warnings':'finished');return}
+   S={v:2,code:ST.code,examId:EX.id,attemptId:ST.code+'-'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),phase:'intro',secIdx:0,answers:{},plays:{},writing:{},speaking:{},violations:[],blocked:0,sectionTimes:{},deadlines:{}};
+   intro()}
+  catch(err){$('#err').textContent='Could not reach the exam server. Check your internet connection and try again.';$('#go').disabled=false}}}
+
+/* ======================= INTRO & CHECKS ======================= */
+const fmtMin=m=>m?`${m} min`:'no limit';
+function intro(){const T=EX.timing||{},L=secs(),sec=EX.security||{};
+ const timeLine=T.mode==='total'?`<b>${T.total} minutes</b> in total for the whole exam.`:L.map(k=>`${SKN[k]}: <b>${k==='speaking'?'timed per question':fmtMin(T.sections?.[k])}</b>`).join(' · ');
+ app.innerHTML=`
+ <h2>${esc(EX.title)}</h2>${EX.titleAr?`<p class="ar">${esc(EX.titleAr)}</p>`:''}
+ <p>Hello <b>${esc(ST.name||ST.code)}</b>. ${esc(EX.description||'')}</p>
+ <div class="panel"><h3>Parts and time</h3><p>${L.map(k=>SKN[k]).join(' → ')}</p><p>${timeLine}</p><p class="meta">You move forward only: you cannot go back to a part you have finished. When the time ends, your answers are submitted automatically.</p></div>
+ <div class="panel"><h3>Exam rules</h3><ul class="rules">
+  ${sec.fullscreen!==false?'<li>The exam runs in <b>full screen</b>. Do not leave full screen, switch tabs, minimise the window, or open another program.</li>':''}
+  <li>Every time you leave the exam it is <b>recorded and reported to your teacher</b>.${sec.maxViolations>0?` After <b>${sec.maxViolations}</b> warnings your exam is <b>submitted automatically</b>.`:''}</li>
+  ${sec.blockCopy!==false?'<li>Copy, paste, right-click and printing are disabled.</li>':''}
+  <li>Do not use a dictionary, translator, AI tool or another person’s help.</li>
+  <li>If your computer restarts or the page reloads, open the same link and enter your code again to continue. This is recorded too.</li></ul>
+  <p class="ar">يعمل الامتحان بملء الشاشة. لا تخرج منه ولا تبدّل النافذة ولا تصغّرها ولا تفتح برنامجاً آخر. كل خروج يُسجَّل ويُرسل للأستاذ${sec.maxViolations>0?`، وبعد ${sec.maxViolations} تحذيرات يُسلَّم امتحانك تلقائياً`:''}.</p>
+  <label class="chk"><input type="checkbox" id="agree"><span>I understand and accept these rules. <span class="ar" style="display:inline">أوافق على هذه التعليمات</span></span></label></div>
+ <div class="row"><button class="red" id="n" disabled>Continue to the checks</button></div>`;
+ $('#agree').onchange=e=>$('#n').disabled=!e.target.checked;$('#n').onclick=checks}
+
+function checks(){const sec=EX.security||{},L=secs();
+ const seb=/SEB/.test(navigator.userAgent)&&(!sec.sebUA||navigator.userAgent.includes(sec.sebUA));
+ if(sec.requireSEB&&!seb){app.innerHTML=`<h2>Safe Exam Browser required</h2>
+  <div class="warn"><p>This exam must be taken in <b>Safe Exam Browser</b>, a free program that locks the computer during the exam.</p>
+  <p class="ar">هذا الامتحان يجب أن يُؤدّى داخل برنامج Safe Exam Browser المجاني الذي يقفل الحاسوب أثناء الامتحان.</p>
+  <ol><li>Install it from <a href="https://safeexambrowser.org/download_en.html" target="_blank" rel="noopener">safeexambrowser.org</a> (Windows, macOS or iPad).</li><li>Open the exam configuration file your teacher sent you. It starts Safe Exam Browser on this page.</li><li>Enter your code again.</li></ol></div>`;return}
+ const ext=window.screen&&window.screen.isExtended===true;
+ app.innerHTML=`<h2>Before you start</h2><p class="ar">فحوصات قبل البدء</p>
+ ${ext?`<div class="warn"><b>More than one screen is connected.</b> Disconnect the extra screen, then press “Check again”.<br><span class="ar">يوجد أكثر من شاشة متصلة. افصل الشاشة الإضافية ثم أعد الفحص.</span><div style="margin-top:10px"><button class="ghost" id="re">Check again</button></div></div>`:''}
+ ${L.includes('listening')?`<div class="panel"><h3>Sound</h3><p>Put on your headphones and press the button. You should hear a short sentence.</p><button class="ghost" id="snd">Play test sound</button> <span id="sndm" class="meta"></span></div>`:''}
+ ${L.includes('speaking')?`<div class="panel"><h3>Microphone</h3><p>Press the button and say a sentence. It records for 4 seconds and plays it back. If the browser asks, choose <b>Allow</b>.</p><button class="ghost" id="mt">Test microphone</button> <span id="mm" class="meta"></span><div id="pb"></div></div>`:''}
+ <div class="panel"><h3>Start</h3><p>When you press Start, the exam opens in full screen and the timer begins.</p><p class="ar">عند الضغط على "ابدأ" يفتح الامتحان بملء الشاشة ويبدأ الوقت.</p>
+ <button class="red" id="start" ${ext||L.includes('speaking')?'disabled':''}>Start the exam</button> <span class="meta" id="sm">${L.includes('speaking')?'Test your microphone first.':''}</span></div>`;
+ if(ext)$('#re').onclick=checks;
+ if($('#snd'))$('#snd').onclick=()=>speak([{v:0,s:'If you can hear this sentence, your sound is working.'}],()=>$('#sndm').textContent='✓ Done');
+ if($('#mt'))$('#mt').onclick=async()=>{const m=$('#mm');try{const st=await getMic();const r=new MediaRecorder(st),ch=[];r.ondataavailable=e=>ch.push(e.data);
+  r.onstop=()=>{$('#pb').innerHTML=`<audio controls src="${URL.createObjectURL(new Blob(ch,{type:r.mimeType}))}" style="margin-top:10px;width:100%"></audio>`;m.textContent='Listen to check your voice is clear.';$('#pb audio').play().catch(()=>{});if(!ext){$('#start').disabled=false;$('#sm').textContent=''}};
+  r.start();m.innerHTML='<span class="rec"></span> Recording…';setTimeout(()=>r.stop(),4000)}catch(e){m.textContent='Microphone not available. Allow it in the address bar, then try again. If it still fails, tell your teacher.'}};
+ $('#start').onclick=async()=>{await enterFS();S.phase='exam';S.startedAt=new Date().toISOString();if(EX.timing?.mode==='total')S.deadlines.total=Date.now()+EX.timing.total*60000;save();lockOn();runSection()}}
+
+async function getMic(){if(micStream&&micStream.active)return micStream;graceUntil=Date.now()+30000;try{micStream=await navigator.mediaDevices.getUserMedia({audio:true})}finally{graceUntil=Date.now()+800}return micStream}
+
+/* ======================= LOCKDOWN ======================= */
+let locked=false,graceUntil=0,lastV=0;
+const SECd=()=>EX.security||{};
+async function enterFS(){if(SECd().fullscreen===false)return;try{await document.documentElement.requestFullscreen({navigationUI:'hide'});try{await navigator.keyboard?.lock?.()}catch(_){}}catch(_){}}
+function violation(type){if(!locked||Date.now()<graceUntil)return;const now=Date.now();if(now-lastV<1500)return;lastV=now;
+ S.violations.push({type,at:new Date().toISOString(),section:secs()[S.secIdx]||''});save();
+ const max=SECd().maxViolations||0,n=S.violations.length;
+ if(max>0&&n>max){terminate();return}
+ showGuard(n,max)}
+function showGuard(n,max){const left=max>0?max-n:null;
+ document.getElementById('gmsg').innerHTML=`Leaving the exam is not allowed. This has been recorded (<b>${n}</b>${max>0?` of ${max}`:''}).${left!==null?(left===0?' <b>Next time your exam will be submitted automatically.</b>':` ${left} warning${left>1?'s':''} left.`):''}`;
+ document.getElementById('gmsgAr').textContent=`الخروج من الامتحان غير مسموح. تم تسجيل ذلك (${n}${max>0?' من '+max:''}).${left===0?' في المرة القادمة يُسلَّم امتحانك تلقائياً.':''}`;
+ document.getElementById('guard').classList.add('on')}
+document.getElementById('gback').onclick=async()=>{await enterFS();document.getElementById('guard').classList.remove('on')};
+function lockOn(){locked=true;document.body.classList.add('lock')}
+function lockOff(){locked=false;document.body.classList.remove('lock');document.getElementById('guard').classList.remove('on');try{navigator.keyboard?.unlock?.()}catch(_){}if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+document.addEventListener('fullscreenchange',()=>{if(locked&&SECd().fullscreen!==false&&!document.fullscreenElement)violation('left full screen')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)violation('switched tab or minimised')});
+window.addEventListener('blur',()=>setTimeout(()=>{if(!document.hasFocus())violation('switched to another window')},300));
+window.addEventListener('beforeunload',e=>{if(locked){e.preventDefault();e.returnValue=''}});
+const blockEv=e=>{if(locked&&SECd().blockCopy!==false){e.preventDefault();S.blocked++;save()}};
+['copy','cut','paste','contextmenu','drop','dragstart'].forEach(t=>document.addEventListener(t,blockEv));
+document.addEventListener('keydown',e=>{if(!locked)return;const k=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey;
+ if((mod&&['c','v','x','p','s','u','f','a','o','n','t','w'].includes(k)&&!(k==='a'&&e.target.tagName==='TEXTAREA'))||k==='f12'||(mod&&e.shiftKey&&['i','j','c'].includes(k))||k==='printscreen'){e.preventDefault();S.blocked++;save()}});
+
+function terminate(){S.terminated=true;save();stopTimer();speechSynthesis?.cancel();lockOff();finish('ended by the system after too many warnings')}
+
+function resume(){S.violations.push({type:'reloaded the page',at:new Date().toISOString(),section:secs()[S.secIdx]||''});save();
+ app.innerHTML=`<h2>Continue your exam</h2><p>Your exam was interrupted. Your saved answers are kept. This interruption has been recorded.</p><p class="ar">تم استئناف امتحانك مع حفظ إجاباتك. تم تسجيل هذا الانقطاع.</p>
+ ${secs().includes('speaking')?'<p class="meta">If your browser asks for the microphone, choose Allow.</p>':''}<button class="red" id="c">Return to the exam</button>`;
+ $('#c').onclick=async()=>{await enterFS();lockOn();const max=SECd().maxViolations||0;if(max>0&&S.violations.length>max){terminate();return}runSection()}}
+
+/* ======================= TIMERS ======================= */
+function stopTimer(){clearInterval(timerId);document.getElementById('timer').textContent=''}
+function startTimer(onEnd){stopTimer();const sk=secs()[S.secIdx];const el=document.getElementById('timer');
+ const dl=()=>EX.timing?.mode==='total'?S.deadlines.total:S.deadlines[sk];
+ if(!dl()){return}
+ const tick=()=>{const r=Math.max(0,dl()-Date.now());const m=Math.floor(r/60000),s=Math.floor(r%60000/1000);
+  el.innerHTML=`${m}:${String(s).padStart(2,'0')}<small>${EX.timing?.mode==='total'?'whole exam':SKN[sk]}</small>`;el.classList.toggle('low',r<120000);if(r<=0){stopTimer();onEnd()}};tick();timerId=setInterval(tick,500)}
+function sectionEnd(){speechSynthesis?.cancel();const sk=secs()[S.secIdx];S.sectionTimes[sk]=Math.round((Date.now()-(S.sectionTimes[sk+'_start']||Date.now()))/1000);
+ if(EX.timing?.mode==='total'&&S.deadlines.total&&Date.now()>=S.deadlines.total){finish('time is over');return}
+ S.secIdx++;save();if(S.secIdx>=secs().length)finish();else runSection()}
+
+/* ======================= SECTIONS ======================= */
+function runSection(){const sk=secs()[S.secIdx];if(!sk){finish();return}steps(sk);window.scrollTo(0,0);
+ if(!S.sectionTimes[sk+'_start'])S.sectionTimes[sk+'_start']=Date.now();
+ const mins=EX.timing?.sections?.[sk];if(EX.timing?.mode!=='total'&&mins&&!S.deadlines[sk])S.deadlines[sk]=Date.now()+mins*60000;save();
+ const timeUp=()=>{if(EX.timing?.mode==='total')finish('time is over');else sectionEnd()};
+ ({reading,listening,writing,speaking})[sk]();startTimer(timeUp)}
+
+function nextBar(label){return`<div class="panel row sp"><span class="meta">You cannot return to this part after you continue.<br><span class="ar">لا يمكنك الرجوع إلى هذا القسم بعد الانتقال.</span></span><button class="red" id="next">${label}</button></div>`}
+const mcq=q=>`<div class="q"><b>${rich(q.q)}</b>${q.o.map((o,i)=>`<label class="opt"><input type="radio" name="${esc(q.id)}" value="${i}" ${S.answers[q.id]===i?'checked':''}><span>${rich(o)}</span></label>`).join('')}</div>`;
+function bindMcq(){$$('input[type=radio]').forEach(r=>r.onchange=()=>{S.answers[r.name]=+r.value;save()})}
+function confirmNext(qs){const b=$('#next');b.onclick=()=>{const u=qs.filter(q=>S.answers[q.id]===undefined).length;if(u&&!b.dataset.w){b.dataset.w=1;b.textContent=`${u} unanswered — continue anyway`;return}stopTimer();sectionEnd()}}
+
+function reading(){const P=EX.sections.reading;app.innerHTML=`<h2>Reading</h2><p>Read each text and choose the best answer.</p><p class="ar">اقرأ كل نص واختر الإجابة الصحيحة.</p>
+ ${P.map(p=>`<h3 style="margin-top:34px">${rich(p.title)}</h3>${(p.text||[]).filter(Boolean).length?`<div class="passage">${p.text.map(t=>`<p>${rich(t)}</p>`).join('')}</div>`:''}${p.qs.map(mcq).join('')}`).join('')}${nextBar('Finish reading')}`;
+ bindMcq();confirmNext(P.flatMap(p=>p.qs))}
+
+let voices=[];if('speechSynthesis'in window){const lv=()=>voices=speechSynthesis.getVoices();lv();speechSynthesis.onvoiceschanged=lv}
+function pickVoices(){const en=voices.filter(v=>/^en[-_]/i.test(v.lang));const pref=n=>en.find(v=>n.test(v.name));
+ const a=pref(/Google UK English Female|Libby|Sonia|Serena|Kate|Female/i)||en.find(v=>/GB/i.test(v.lang))||en[0];const b=pref(/Google US English|Guy|Daniel|Alex|Male|David/i);return[a,(b&&b!==a)?b:(en.find(v=>v!==a)||a)]}
+function speak(lines,onDone,onProg){if(!('speechSynthesis'in window)){onDone&&onDone();return}speechSynthesis.cancel();const vs=pickVoices(),q=[];
+ lines.forEach(l=>String(l.s).split(/(?<=[.?!])\s+/).forEach(c=>c&&q.push({v:l.v,s:c})));let i=0;
+ const next=()=>{if(i>=q.length){onDone&&onDone();return}onProg&&onProg(i/q.length);const u=new SpeechSynthesisUtterance(q[i].s);const v=vs[q[i].v]||vs[0];if(v){u.voice=v;u.lang=v.lang}else u.lang='en-GB';u.rate=.92;if(vs[0]===vs[1]&&q[i].v===0)u.pitch=.75;
+  u.onend=u.onerror=()=>{i++;setTimeout(next,q[i]&&q[i].v!==q[i-1].v?600:250)};speechSynthesis.speak(u)};next()}
+function listening(){const C=EX.sections.listening;app.innerHTML=`<h2>Listening</h2><p>Read the questions first, then press play. The number of plays is limited.</p><p class="ar">اقرأ الأسئلة أولاً ثم اضغط تشغيل. عدد مرات التشغيل محدود.</p>
+ ${C.map((c,k)=>{const max=c.plays||2,used=S.plays[c.id]||0;return`<div class="clip"><h3>${rich(c.title)}</h3><div class="play"><button class="red" data-k="${k}" ${used>=max?'disabled':''}>${used>=max?'No plays left':'▶ Play'}</button><div class="bar"><i id="bar${k}"></i></div><span class="meta" id="pl${k}">${max-used} play${max-used===1?'':'s'} left</span></div>${c.qs.map(mcq).join('')}</div>`}).join('')}${nextBar('Finish listening')}`;
+ bindMcq();let busy=false;
+ $$('button[data-k]').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,c=C[k],max=c.plays||2;if(busy||(S.plays[c.id]||0)>=max)return;busy=true;S.plays[c.id]=(S.plays[c.id]||0)+1;save();
+  $$('button[data-k]').forEach(x=>x.disabled=true);b.textContent='Playing…';
+  speak(c.lines,()=>{busy=false;const bar=document.getElementById('bar'+k);if(bar)bar.style.width='100%';$$('button[data-k]').forEach(x=>{const cc=C[+x.dataset.k];x.disabled=(S.plays[cc.id]||0)>=(cc.plays||2);x.textContent=x.disabled?'No plays left':'▶ Play'});const pl=document.getElementById('pl'+k);if(pl)pl.textContent=`${max-S.plays[c.id]} play${max-S.plays[c.id]===1?'':'s'} left`},p=>{const bar=document.getElementById('bar'+k);if(bar)bar.style.width=(p*100)+'%'})});
+ confirmNext(C.flatMap(c=>c.qs))}
+
+function writing(){const W=EX.sections.writing;app.innerHTML=`<h2>Writing</h2><p>Complete every task. Spell-check, copy and paste are off.</p><p class="ar">أكمل جميع المهام. التدقيق الإملائي والنسخ واللصق معطلة.</p>
+ ${W.map(w=>`<div class="panel"><h3>${rich(w.title)}</h3><p>${rich(w.prompt)}</p>${w.table?`<div style="overflow-x:auto"><table class="data"><caption>${esc(w.table.caption||'')}</caption><tr>${w.table.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${w.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`:''}
+ ${w.min?`<p class="meta">Write ${w.min}${w.max?'–'+w.max:'+'} words.</p>`:''}<textarea data-w="${esc(w.id)}" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea><div class="meta" id="c_${esc(w.id)}">0 words</div></div>`).join('')}${nextBar('Finish writing')}`;
+ W.forEach(w=>{const t=app.querySelector(`textarea[data-w="${CSS.escape(w.id)}"]`);t.value=S.writing[w.id]||'';let sv;
+  t.oninput=()=>{S.writing[w.id]=t.value;clearTimeout(sv);sv=setTimeout(save,400);const n=words(t.value),c=document.getElementById('c_'+w.id);c.textContent=`${n} words`;c.style.color=w.min&&n<w.min?'':w.max&&n>w.max?'var(--red)':'var(--ok)'};t.oninput()});
+ const b=$('#next');b.onclick=()=>{const short=W.filter(w=>w.min&&words(S.writing[w.id])<w.min).length;if(short&&!b.dataset.w){b.dataset.w=1;b.textContent='A task is below the word count — continue anyway';return}save();stopTimer();sectionEnd()}}
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function speaking(){const Q=EX.sections.speaking;app.innerHTML=`<h2>Speaking</h2><p>Each question has preparation time, then recording starts automatically. You have <b>one attempt</b> for each question.</p><p class="ar">لكل سؤال وقت للتحضير ثم يبدأ التسجيل تلقائياً. لديك محاولة واحدة لكل سؤال.</p>
+ ${Q.map((q,k)=>`<div class="clip"><h3>${rich(q.title)}</h3><p>${rich(q.prompt)}</p><p class="meta">Preparation ${q.prep||0}s · Answer up to ${q.time}s</p><div class="row" id="ctl_${k}">${S.speaking[q.id]?'<span style="color:var(--ok)">✓ Recorded</span>':`<button class="red" data-s="${k}">Start question ${k+1}</button>`}</div></div>`).join('')}
+ <div class="panel row sp"><span class="meta">Answer all questions to finish.</span><button class="red" id="next" ${Q.every(q=>S.speaking[q.id])?'':'disabled'}>Finish the exam</button></div>`;
+ let active=false;
+ $$('button[data-s]').forEach(b=>b.onclick=async()=>{if(active)return;const k=+b.dataset.s,q=Q[k];let st;try{st=await getMic()}catch(e){document.getElementById('ctl_'+k).innerHTML='<span style="color:var(--red)">Microphone not available. Allow it in the address bar, or call your teacher.</span>';return}
+  active=true;$$('button[data-s]').forEach(x=>x.disabled=true);runSpeak(q,k,st,()=>{active=false;speaking()})});
+ $('#next').onclick=()=>{stopTimer();sectionEnd()}}
+function runSpeak(q,k,st,done){const box=document.getElementById('ctl_'+k);let t=q.prep||0;
+ box.innerHTML=`<div><div class="meta">Prepare your answer</div><div class="big" id="cd">${t}</div></div><button class="ghost" id="skip">Start speaking now</button>`;
+ let pi;const startRec=()=>{clearInterval(pi);const r=new MediaRecorder(st),ch=[];let tr='',interim='',recog=null,live=true;const t0=Date.now();r.ondataavailable=e=>ch.push(e.data);
+  if(SR){try{recog=new SR();recog.lang='en-US';recog.continuous=true;recog.interimResults=true;recog.onresult=e=>{interim='';for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)tr+=e.results[i][0].transcript+' ';else interim+=e.results[i][0].transcript}};recog.onend=()=>{if(live)try{recog.start()}catch(_){}};recog.start()}catch(_){recog=null}}
+  r.onstop=async()=>{live=false;try{recog&&recog.stop()}catch(_){}const blob=new Blob(ch,{type:r.mimeType});await idb.set(S.attemptId+':'+q.id,blob);
+   S.speaking[q.id]={mime:r.mimeType,seconds:Math.round((Date.now()-t0)/1000),transcript:(tr+interim).trim()};save();done()};
+  r.start();let left=q.time;box.innerHTML=`<div><div class="meta"><span class="rec"></span> Recording — speak now</div><div class="big" id="cd">${left}</div></div><button class="ghost" id="stop" disabled>I have finished</button>`;
+  const ri=setInterval(()=>{left--;const cd=document.getElementById('cd');if(cd)cd.textContent=left;if(q.time-left>=Math.min(20,q.time/2)){const s=document.getElementById('stop');if(s)s.disabled=false}if(left<=0){clearInterval(ri);r.stop()}},1000);
+  document.getElementById('stop').onclick=()=>{clearInterval(ri);r.stop();box.innerHTML='<span class="meta">Saving…</span>'}};
+ if(t<=0){startRec();return}
+ pi=setInterval(()=>{t--;const cd=document.getElementById('cd');if(cd)cd.textContent=t;if(t<=0)startRec()},1000);document.getElementById('skip').onclick=startRec}
+
+/* ======================= SUBMIT ======================= */
+const toDataURL=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(b)});
+async function payload(reason){const sp={};for(const [id,m] of Object.entries(S.speaking)){const b=await idb.get(S.attemptId+':'+id);sp[id]={...m,audio:b?await toDataURL(b):null}}
+ return{action:'submit',key:'ept-v2',code:S.code,examId:S.examId,attemptId:S.attemptId,student:ST,startedAt:S.startedAt,finishedAt:S.finishedAt,endReason:reason||'finished',terminated:!!S.terminated,
+  answers:S.answers,plays:S.plays,writing:S.writing,speaking:sp,violations:S.violations,blockedActions:S.blocked,
+  sectionTimes:Object.fromEntries(Object.entries(S.sectionTimes).filter(([k])=>!k.endsWith('_start'))),screen:{extended:window.screen?.isExtended??null,w:screen.width,h:screen.height},ua:navigator.userAgent}}
+async function finish(reason){stopTimer();speechSynthesis?.cancel();S.finishedAt=S.finishedAt||new Date().toISOString();S.phase='sending';save();lockOff();
+ document.getElementById('steps').innerHTML='';try{micStream&&micStream.getTracks().forEach(t=>t.stop())}catch(_){}
+ app.innerHTML=`<h2>${S.terminated?'Your exam was submitted automatically':'Exam finished'}</h2>${reason&&reason!=='finished'?`<p>Reason: ${esc(reason)}.</p>`:''}
+ <div class="panel" id="sb"><h3 id="sT">Sending your answers to your teacher…</h3><p class="ar" id="sA">جارٍ إرسال إجاباتك إلى الأستاذ… لا تغلق الصفحة.</p><p class="meta" id="sM">Please wait and do not close this page.</p><button class="red" id="retry" hidden>Try again</button></div><div id="res"></div><div id="bk"></div>`;
+ const body=JSON.stringify(await payload(reason));
+ const send=async()=>{$('#retry').hidden=true;$('#sT').textContent='Sending your answers to your teacher…';
+  try{const r=await(await fetch(SERVER_URL,{method:'POST',body})).json();if(!r.ok)throw new Error(r.error||'server error');
+   S.submitted=true;S.phase='done';save();for(const id of Object.keys(S.speaking))idb.del(S.attemptId+':'+id);
+   $('#sT').innerHTML='<span style="color:var(--ok)">✓ Your answers were sent to your teacher</span>';$('#sA').textContent='تم إرسال إجاباتك إلى الأستاذ بنجاح. يمكنك إغلاق الصفحة.';$('#sM').textContent='You can close this page now.';
+   if(r.result){const R=r.result;$('#res').innerHTML=`<div class="panel"><h3>Your results so far</h3>${['reading','listening'].filter(k=>R[k]?.total).map(k=>`<p>${SKN[k]}: <b>${R[k].correct} / ${R[k].total}</b> (${R[k].percent}%)</p>`).join('')}<p class="meta">Writing and speaking are marked by your teacher.</p></div>`}}
+  catch(e){$('#sT').innerHTML='<span style="color:var(--red)">Sending failed</span>';$('#sM').textContent='Check the internet connection and press “Try again”. If it keeps failing, download the backup file and send it to your teacher.';$('#retry').hidden=false;
+   const u=URL.createObjectURL(new Blob([body],{type:'application/json'}));$('#bk').innerHTML=`<a href="${u}" download="EPT_${esc(S.code)}_${esc(S.examId)}.json"><button class="ghost">Download backup file</button></a>`}};
+ $('#retry').onclick=send;send()}
+
+window.addEventListener('pageshow',()=>{});
+login();
+}
+</script>
+</body>
+</html>

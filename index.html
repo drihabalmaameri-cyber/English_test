@@ -161,7 +161,7 @@ async function getMic(){if(micStream&&micStream.active)return micStream;graceUnt
 /* ======================= LOCKDOWN ======================= */
 let locked=false,graceUntil=0,lastV=0;
 const SECd=()=>EX.security||{};
-async function enterFS(){if(SECd().fullscreen===false)return;try{await document.documentElement.requestFullscreen({navigationUI:'hide'});try{await navigator.keyboard?.lock?.()}catch(_){}}catch(_){}}
+async function enterFS(){if(SECd().fullscreen===false)return;try{await document.documentElement.requestFullscreen({navigationUI:'hide'});try{await navigator.keyboard?.lock?.(['Escape'])}catch(_){}}catch(_){}}
 function violation(type){if(!locked||Date.now()<graceUntil)return;const now=Date.now();if(now-lastV<1500)return;lastV=now;
  S.violations.push({type,at:new Date().toISOString(),section:secs()[S.secIdx]||''});save();
  const max=SECd().maxViolations||0,n=S.violations.length;
@@ -232,6 +232,12 @@ function listening(){const C=EX.sections.listening;app.innerHTML=`<h2>Listening<
   speak(c.lines,()=>{busy=false;const bar=document.getElementById('bar'+k);if(bar)bar.style.width='100%';$$('button[data-k]').forEach(x=>{const cc=C[+x.dataset.k];x.disabled=(S.plays[cc.id]||0)>=(cc.plays||2);x.textContent=x.disabled?'No plays left':'▶ Play'});const pl=document.getElementById('pl'+k);if(pl)pl.textContent=`${max-S.plays[c.id]} play${max-S.plays[c.id]===1?'':'s'} left`},p=>{const bar=document.getElementById('bar'+k);if(bar)bar.style.width=(p*100)+'%'})});
  confirmNext(C.flatMap(c=>c.qs))}
 
+// Arabic keyboard → type English letters from the same keys (students cannot always switch layout in full screen)
+const US=(()=>{const m={};'abcdefghijklmnopqrstuvwxyz'.split('').forEach(c=>m['Key'+c.toUpperCase()]=[c,c.toUpperCase()]);'1!2@3#4$5%6^7&8*9(0)'.match(/../g).forEach(p=>m['Digit'+p[0]]=[p[0],p[1]]);Object.assign(m,{Backquote:['`','~'],Minus:['-','_'],Equal:['=','+'],BracketLeft:['[','{'],BracketRight:[']','}'],Backslash:['\\','|'],Semicolon:[';',':'],Quote:["'",'"'],Comma:[',','<'],Period:['.','>'],Slash:['/','?']});return m})();
+let arHint=false;
+document.addEventListener('keydown',e=>{const t=e.target;if(!t||t.tagName!=='TEXTAREA'||e.ctrlKey||e.metaKey||e.altKey)return;if(!/[\u0600-\u06FF]/.test(e.key))return;const m=US[e.code];if(!m)return;e.preventDefault();
+ t.setRangeText(m[e.shiftKey?1:0],t.selectionStart,t.selectionEnd,'end');t.dispatchEvent(new Event('input'));
+ if(!arHint){arHint=true;const n=document.createElement('p');n.className='meta';n.style.color='var(--red)';n.textContent='Your keyboard is set to Arabic: English letters are typed for you. لوحة المفاتيح عربية، وتُكتب الحروف الإنجليزية تلقائياً.';t.after(n)}},true);
 function writing(){const W=EX.sections.writing;app.innerHTML=`<h2>Writing</h2><p>Complete every task. Spell-check, copy and paste are off.</p><p class="ar">أكمل جميع المهام. التدقيق الإملائي والنسخ واللصق معطلة.</p>
  ${W.map(w=>`<div class="panel"><h3>${rich(w.title)}</h3><p>${rich(w.prompt)}</p>${w.table?`<div style="overflow-x:auto"><table class="data"><caption>${esc(w.table.caption||'')}</caption><tr>${w.table.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${w.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`:''}
  ${w.min?`<p class="meta">Write ${w.min}${w.max?'–'+w.max:'+'} words.</p>`:''}<textarea data-w="${esc(w.id)}" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea><div class="meta" id="c_${esc(w.id)}">0 words</div></div>`).join('')}${nextBar('Finish writing')}`;
@@ -278,7 +284,7 @@ async function finish(reason){stopTimer();speechSynthesis?.cancel();S.finishedAt
  const body=JSON.stringify(await payload(reason));
  const send=async()=>{$('#retry').hidden=true;$('#sT').textContent='Sending your answers to your teacher…';
   try{const r=await(await fetch(SERVER_URL,{method:'POST',body})).json();if(!r.ok)throw new Error(r.error||'server error');
-   S.submitted=true;S.phase='done';save();for(const id of Object.keys(S.speaking))idb.del(S.attemptId+':'+id);
+   S.submitted=true;S.phase='done';save();try{fetch(SERVER_URL,{method:'POST',body:JSON.stringify({action:'gradeNow',id:r.id}),keepalive:true}).catch(()=>{})}catch(_){}for(const id of Object.keys(S.speaking))idb.del(S.attemptId+':'+id);
    $('#sT').innerHTML='<span style="color:var(--ok)">✓ Your answers were sent to your teacher</span>';$('#sA').textContent='تم إرسال إجاباتك إلى الأستاذ بنجاح. يمكنك إغلاق الصفحة.';$('#sM').textContent='You can close this page now.';
    if(r.result){const R=r.result;$('#res').innerHTML=`<div class="panel"><h3>Your results so far</h3>${['reading','listening'].filter(k=>R[k]?.total).map(k=>`<p>${SKN[k]}: <b>${R[k].correct} / ${R[k].total}</b> (${R[k].percent}%)</p>`).join('')}<p class="meta">Writing and speaking are marked by your teacher.</p></div>`}}
   catch(e){$('#sT').innerHTML='<span style="color:var(--red)">Sending failed</span>';$('#sM').textContent='Check the internet connection and press “Try again”. If it keeps failing, download the backup file and send it to your teacher.';$('#retry').hidden=false;

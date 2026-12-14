@@ -212,7 +212,9 @@ $('#logout').onclick=logout;$('#refresh').onclick=()=>load();
 async function start(){$('#login').hidden=true;$('#mast').hidden=false;await load();go()}
 async function load(silent){if(!silent)status('Loading…');try{const s=await api('state');if(!s.ok)throw new Error(s.error);EXAMS=s.exams||{};STUDENTS=s.students||{};USED=s.used||{};RES=(s.results||[]).sort((a,b)=>String(b.finishedAt||b.receivedAt||'').localeCompare(String(a.finishedAt||a.receivedAt||'')));SET=s.settings||{};
  $('#nR').textContent=RES.length;$('#nE').textContent=Object.keys(EXAMS).length;$('#nS').textContent=Object.keys(STUDENTS).length;
- status(`Updated ${new Date().toLocaleTimeString()}${SET.hasKey?'':' · AI grading off: add a Gemini key in Settings'}`);if(!silent||!typing())render()}catch(e){status(e.message)}}
+ status(`Updated ${new Date().toLocaleTimeString()}${SET.hasKey?'':' · AI grading off: add a Gemini key in Settings'}`);if(!silent||!typing())render();autoGrade()}catch(e){status(e.message)}}
+let autoBusy=false,lastAuto=0;
+async function autoGrade(){if(autoBusy||!SET.hasKey||!RES.some(needAI)||Date.now()-lastAuto<300000)return;autoBusy=true;lastAuto=Date.now();status('AI is grading new submissions…');try{await api('gradePending')}catch(_){}autoBusy=false;load(true)}
 setInterval(()=>{if(TOKEN&&!document.hidden&&route==='results'&&!typing()&&!tdirty())load(true)},60000);
 function go(){const h=(location.hash||'#results').slice(1);route=['results','exams','students','settings'].includes(h)?h:'results';$$('#tabs a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+route));render()}
 window.addEventListener('hashchange',go);
